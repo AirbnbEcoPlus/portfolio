@@ -69,8 +69,8 @@ function initials(title: string) {
 }
 
 function fallbackStyle(slug: string) {
-	const hue = hash(slug) % 360;
-	return `background: linear-gradient(135deg, hsl(${hue} 55% 45%), hsl(${(hue + 45) % 360} 60% 28%));`;
+	const shade = 18 + (hash(slug) % 12);
+	return `background: linear-gradient(135deg, hsl(0 0% ${shade + 12}%), hsl(0 0% ${shade}%));`;
 }
 ---
 

@@ -26,22 +26,15 @@ const featured = (await getCollection('project', ({ data }) => data.featured))
 		.quick-links a {
 			display: inline-block;
 			padding: 0.45em 1em;
+			border: 1px solid #000;
 			border-radius: 8px;
-			background: var(--accent);
-			color: white;
+			background: transparent;
+			color: #000;
 			text-decoration: none;
 		}
-		.quick-links a.secondary {
-			background: transparent;
-			border: 1px solid var(--accent);
-			color: var(--accent);
-		}
 		.quick-links a:hover {
-			background: var(--accent-dark);
-			color: white;
-		}
-		.quick-links a.secondary:hover {
-			color: white;
+			background: #000;
+			color: #fff;
 		}
 		section {
 			margin-top: 2.5em;
@@ -64,7 +57,7 @@ const featured = (await getCollection('project', ({ data }) => data.featured))
 			width: 13px;
 			height: 13px;
 			border-radius: 50%;
-			background: var(--accent);
+			background: #000;
 		}
 		.timeline .diploma {
 			display: block;
