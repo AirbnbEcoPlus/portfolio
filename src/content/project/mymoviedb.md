@@ -1,9 +1,14 @@
 ---
-title: "My Movie DB"
-description: "Application Android pour garder les films que l'on a deja vu"
-heroImage: "/project/mymoviedb/cover.webp" 
+title: "My Movie DB : application Android"
+description: "Application Android en Java pour garder la trace des films vus."
+heroImage: "https://opengraph.githubassets.com/1/AirbnbEcoPlus/mymoviedb"
+link: "https://github.com/AirbnbEcoPlus/mymoviedb"
+stack: ["Java", "Android", "API TMDB"]
+period: "2023"
+category: "personnel"
+date: 2023-08-25
 ---
-Cette application est la première application Android que j'ai concu, elle a pour but de sauvegarder en memoire les films que vous déjà vu.
 
-###### Update
-Malheureusement, la clé d'API qui communique avec TMDB n'est plus disponible donc l'application ne fonctionne plus du tout.
+- Application Android en Java pour sauvegarder les films déjà vus.
+- Récupération des données de films via l'API TMDB.
+- L'application n'est plus utilisable : la clé de l'API TMDB est expirée.
