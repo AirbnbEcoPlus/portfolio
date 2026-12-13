@@ -25,7 +25,6 @@ const project = defineCollection({
 		category: z.enum(['professionnel', 'universitaire', 'personnel']).default('personnel'),
 		// Sert uniquement au tri des fiches.
 		date: z.coerce.date().optional(),
-		featured: z.boolean().default(false),
 	}),
 });
 

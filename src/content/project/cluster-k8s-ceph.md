@@ -5,7 +5,6 @@ stack: ["Kubernetes", "kubeadm", "Cilium", "Rook-Ceph", "MetalLB", "Contour", "L
 period: "2026"
 category: "personnel"
 date: 2026-09-01
-featured: true
 ---
 
 - Cluster Kubernetes from scratch avec kubeadm et Cilium (eBPF) pour le réseau et la politique de sécurité.
