@@ -22,36 +22,6 @@ const groups = categories
 	}))
 	.filter((group) => group.projects.length > 0);
 
-const otherRepos = [
-	{
-		name: 'Blockbreaker',
-		description: 'Projet de jeu en Java, commencé en 2021.',
-		link: 'https://github.com/AirbnbEcoPlus/Blockbreaker',
-	},
-	{
-		name: 'Arduino-Code-DFRobot-Quad-DC-Motor-Driver',
-		description: 'Code Arduino en C++ pour un driver de quatre moteurs DC DFRobot.',
-		link: 'https://github.com/AirbnbEcoPlus/Arduino-Code-DFRobot-Quad-DC-Motor-Driver',
-	},
-	{
-		name: 'data-hygiene-starter-kit',
-		description:
-			'Kit de départ pour un exercice de surveillance de la qualité des données : données de vente synthétiques, problèmes injectés et PostgreSQL local.',
-		link: 'https://github.com/AirbnbEcoPlus/data-hygiene-starter-kit',
-	},
-	{
-		name: 'delphi-wakatime',
-		description:
-			'Plugin Delphi pour le suivi automatique du temps et des métriques de programmation.',
-		link: 'https://github.com/AirbnbEcoPlus/delphi-wakatime',
-	},
-	{
-		name: 'dotfiles',
-		description: 'Configuration personnelle pour Sway, Neovim, i3 et divers outils.',
-		link: 'https://github.com/AirbnbEcoPlus/dotfiles',
-	},
-];
-
 function hash(value: string) {
 	let result = 0;
 	for (let index = 0; index < value.length; index++) {
@@ -177,37 +147,12 @@ function fallbackStyle(slug: string) {
 				font-size: 0.8rem;
 				color: rgb(var(--gray));
 			}
-			.other-list {
-				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-				gap: 0.75rem 1.5rem;
-				list-style: none;
-				margin: 0;
-				padding: 0;
-			}
-			.other-list li {
-				padding: 0.75em 1em;
-				border-left: 3px solid rgb(var(--gray-light));
-			}
-			.other-list strong {
-				display: block;
-			}
-			.other-list p {
-				margin: 0.15em 0 0.35em;
-				font-size: 0.9rem;
-				line-height: 1.5;
-				color: rgb(var(--gray-dark));
-			}
-			.other-list a {
-				font-size: 0.85rem;
-			}
 			.all-link {
 				margin-top: 2.5em;
 				text-align: center;
 			}
 			@media (max-width: 720px) {
-				.grid,
-				.other-list {
+				.grid {
 					grid-template-columns: 1fr;
 				}
 			}
@@ -275,23 +220,6 @@ function fallbackStyle(slug: string) {
 					</section>
 				))
 			}
-
-			<section>
-				<h2 class="section-title">Autres expérimentations</h2>
-				<ul class="other-list">
-					{
-						otherRepos.map((repo) => (
-							<li>
-								<strong>{repo.name}</strong>
-								<p>{repo.description}</p>
-								<a href={repo.link} target="_blank" rel="noopener noreferrer">
-									Voir le dépôt ↗
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
 
 			<p class="all-link"><a href="/">Retour à l'accueil</a></p>
 		</main>
