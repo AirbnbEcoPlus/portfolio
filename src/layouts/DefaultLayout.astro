@@ -3,13 +3,19 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
+interface Props {
+	title: string;
+	description: string;
+	heroImage?: string;
+	heroAlt?: string;
+}
 
 const { title, description, heroImage, heroAlt = title } = Astro.props;
 ---
 
 <html lang="fr">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} image={heroImage} />
 		<style>
 			main {
 				width: calc(100% - 2em);
