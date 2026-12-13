@@ -1,29 +1,12 @@
 ---
-title: "QrCodeCreator"
-description: "qrcodecreator vous permet de créez des qrcode sans difficulté il vous suffit juste de lancer le script. "
-heroImage: "/project/qrcodecreator/cover.webp" 
+title: "QrCodeCreator : génération de QR codes en lot"
+description: "Outil Python qui génère des QR codes à partir de texte, de fichiers Excel/CSV ou d'un fichier de configuration."
+heroImage: "/project/qrcodecreator/cover.webp"
+stack: ["Python", "qrcode", "pandas", "Pillow", "openpyxl"]
+period: "2023"
+category: "personnel"
+date: 2023-06-01
 ---
-## Un outil pour créer des QrCode facilement.
 
-QrCodeCreator vous permet de créez des QrCode sans difficulté il vous suffit juste de lancer le script.
-
-### Libraries Python :
-
-1. qrcode
-2. pandas
-3. pillow
-4. xlrd
-5. openpyxl
-
-### Features
-
-- Generation de QrCode a partir de texte
-- Generation de QrCode a partir de tableau Excel ou CSV
-- Fichier de configuration permettant de créer des QrCode a la chaine
-
-### A Venir
-
-- GUI
-- Ajout de nouveau format (png, wifi, evenement, ect)
-
-
+- Génération de QR codes à partir de texte, de fichiers Excel/CSV ou d'un fichier de configuration.
+- Génération en lot avec les bibliothèques qrcode, pandas, Pillow et openpyxl.

@@ -1,16 +1,33 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
+interface Props {
+	title: string;
+	description: string;
+	heroImage?: string;
+	link?: string;
+	stack?: string[];
+	period?: string;
+	category?: 'professionnel' | 'universitaire' | 'personnel';
+}
 
-const { title, description,heroImage, link} = Astro.props;
+const { title, description, heroImage, link, stack = [], period, category = 'personnel' } =
+	Astro.props;
+
+const categoryLabels = {
+	professionnel: 'Professionnel',
+	universitaire: 'Universitaire',
+	personnel: 'Personnel',
+};
+
+const linkLabel = link?.includes('github.com') ? 'Voir le dépôt' : 'Voir la démo';
 ---
 
-<html lang="en">
+<html lang="fr">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} image={heroImage} />
 		<style>
 			main {
 				width: calc(100% - 2em);
@@ -23,11 +40,13 @@ const { title, description,heroImage, link} = Astro.props;
 			.hero-image img {
 				display: block;
 				margin: 0 auto;
+				max-height: 420px;
+				width: auto;
 				border-radius: 12px;
 				box-shadow: var(--box-shadow);
 			}
 			.prose {
-				width: 1200px;
+				width: 900px;
 				max-width: calc(100% - 2em);
 				margin: auto;
 				padding: 1em;
@@ -36,14 +55,60 @@ const { title, description,heroImage, link} = Astro.props;
 				margin-bottom: 1em;
 				padding: 1em 0;
 				text-align: center;
-				line-height: 1;
+				line-height: 1.2;
 			}
 			.title h1 {
 				margin: 0 0 0.5em 0;
 			}
-			
-			.last-updated-on {
-				font-style: italic;
+			.lead {
+				max-width: 40em;
+				margin: 0 auto 1em;
+				color: rgb(var(--gray-dark));
+			}
+			.meta {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: center;
+				gap: 0.5em;
+				margin: 0 0 0.75em;
+				font-size: 0.9em;
+				color: rgb(var(--gray-dark));
+			}
+			.category {
+				padding: 0.1em 0.6em;
+				border-radius: 999px;
+				background: rgb(var(--gray-light));
+				font-size: 0.85em;
+			}
+			.stack {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.4em;
+				list-style: none;
+				margin: 0 0 1em;
+				padding: 0;
+			}
+			.stack li {
+				padding: 0.15em 0.7em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 999px;
+				font-size: 0.8em;
+				line-height: 1.6;
+			}
+			.project-link a {
+				display: inline-block;
+				padding: 0.4em 1em;
+				border-radius: 8px;
+				background: var(--accent);
+				color: white;
+				font-size: 0.9em;
+				text-decoration: none;
+			}
+			.project-link a:hover {
+				background: var(--accent-dark);
+				color: white;
 			}
 		</style>
 	</head>
@@ -52,16 +117,39 @@ const { title, description,heroImage, link} = Astro.props;
 		<Header />
 		<main>
 			<article>
-				<div class="hero-image">
-					{heroImage && <img width={1020} height={510} src={heroImage} alt="" />}
-				</div>
+				{heroImage && (
+					<div class="hero-image">
+						<img width={1020} height={510} src={heroImage} alt={title} />
+					</div>
+				)}
 				<div class="prose">
 					<div class="title">
-						<div class="date">
-						</div>
 						<h1>{title}</h1>
+						<p class="lead">{description}</p>
+						<p class="meta">
+							{period && <span class="period">{period}</span>}
+							<span class="category">{categoryLabels[category]}</span>
+						</p>
+						{
+							stack.length > 0 && (
+								<ul class="stack">
+									{stack.map((tech) => (
+										<li>{tech}</li>
+									))}
+								</ul>
+							)
+						}
+						{
+							link && (
+								<p class="project-link">
+									<a href={link} target="_blank" rel="noopener noreferrer">
+										{linkLabel}
+									</a>
+								</p>
+							)
+						}
 						<hr />
-                    </div>
+					</div>
 					<slot />
 				</div>
 			</article>

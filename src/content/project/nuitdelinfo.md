@@ -1,9 +1,11 @@
 ---
-title: "Nuit de L'Info 2024"
-description: "Nuit de l'info 2024"
-heroImage: "/project/nuitdelinfo/cover.webp" 
+title: "Nuit de l'Info 2024 : site web sur le changement climatique"
+description: "Site web conçu en équipe lors de la Nuit de l'Info 2024, sur le thème du changement climatique."
+heroImage: "/project/nuitdelinfo/cover.webp"
+stack: ["Web"]
+period: "2024"
+category: "universitaire"
+date: 2024-12-06
 ---
-J'ai participé avec l'aide de mes camarades de classe a la nuit de l'info 2024, le concept etait simple nous devions concevoir un site web autour du changement climatique
 
-
-
+- Hackathon national : conception d'un site web sur le changement climatique en équipe, en une nuit.

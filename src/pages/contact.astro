@@ -2,54 +2,96 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { Icon } from 'astro-icon/components'
+import { SITE_TITLE } from '../consts';
+import { Icon } from 'astro-icon/components';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 	<head>
-		<BaseHead title=Contact description={SITE_DESCRIPTION} />
+		<BaseHead
+			title="Contact | Adrien FAURÉ"
+			description="Contact d'Adrien FAURÉ : e-mail, GitHub et LinkedIn."
+		/>
+		<style>
+			h1 {
+				margin-bottom: 1em;
+			}
+			.social {
+				display: flex;
+				gap: 1em;
+				align-items: center;
+			}
+			.social a {
+				display: inline-block;
+				color: black;
+			}
+			.contact-info {
+				list-style: none;
+				padding: 0;
+				margin: 0 0 2em;
+			}
+			.contact-info li {
+				margin-bottom: 0.75em;
+			}
+			.email {
+				font-weight: 700;
+			}
+			.note {
+				color: rgb(var(--gray-dark));
+				font-size: 0.9em;
+			}
+		</style>
 	</head>
-    <style>
-      span {
-           font-size: 2em;
-          }
-      a {
-        text-decoration: none;
-        color: black;
-        display: inline-block;
-        margin-top: 8px;
-        margin-left: 10px;
-        margin-right: 10px;
-      }
-     .social {
-        text-align: center;
-    } 
-    
-    </style>
 	<body>
 		<Header title={SITE_TITLE} />
 		<main>
-            <h1>Contact Me</h1>
-            <p>Welcome to my contact page! Feel free to leave me a message, a question, or even a suggestion. I am always open to new opportunities for collaboration and learning.</p>
-                      <p> <span id="countdown">TIME</span>
- The countdown will end on the day of my graduation. In the meantime, I remain focused on my studies and development projects.</p> 
- <br>
- <h4>Social Media</h4>
- <div class="social">
-<a href="https://github.com/AirbnbEcoPlus"><Icon name="github" size={48} /></a>
-<a href="https://fr.linkedin.com/in/adrien-fauré-8b7411233"><Icon name="linkedin" size={48} /></a>
- </div>
- <br>
- <h4>Contact Information</h4>
- <p>Mail : <b>pro.adrienfaure@outlook.com</b></p>
- <p>Phone number : <b>0652619066</b></p>
- <h4>Sponsor</h4>
- <p>I'm passionate about contributing to open-source projects and making a positive impact on the developer community. If you appreciate my work and want to help me continue creating and maintaining open-source projects, consider sponsoring me on GitHub Sponsors. Your support will help me dedicate more time and resources to open-source development.</p>
- <iframe src="https://github.com/sponsors/AirbnbEcoPlus/button" title="Sponsor AirbnbEcoPlus" height="32" width="114" style="border: 0; border-radius: 6px;"></iframe>
-        </main>
-		<Footer/>
+			<h1>Contact</h1>
+			<p>
+				Une question, une suggestion ou une opportunité de collaboration ? Vous pouvez me joindre par
+				e-mail ou sur GitHub et LinkedIn.
+			</p>
+
+			<h2>Me contacter</h2>
+			<ul class="contact-info">
+				<li>
+					E-mail :
+					<a
+						class="email"
+						id="email-link"
+						href="#"
+						data-user="pro.adrienfaure"
+						data-domain="outlook.com"
+						rel="nofollow"
+					>pro.adrienfaure [at] outlook.com</a>
+				</li>
+			</ul>
+			<p class="note">
+				L'adresse est assemblée au clic pour éviter qu'elle soit récoltée automatiquement.
+			</p>
+
+			<h2>Réseaux</h2>
+			<div class="social">
+				<a href="https://github.com/AirbnbEcoPlus" aria-label="Profil GitHub d'Adrien FAURÉ">
+					<Icon name="github" size={48} />
+				</a>
+				<a
+					href="https://www.linkedin.com/in/adrien-faur%C3%A9-8b7411233/"
+					aria-label="Profil LinkedIn d'Adrien FAURÉ"
+				>
+					<Icon name="linkedin" size={48} />
+				</a>
+			</div>
+		</main>
+		<Footer />
+		<script is:inline>
+			const emailLink = document.getElementById('email-link');
+			if (emailLink) {
+				emailLink.addEventListener('click', (event) => {
+					event.preventDefault();
+					window.location.href = `mailto:${emailLink.dataset.user}@${emailLink.dataset.domain}`;
+				});
+			}
+		</script>
 	</body>
-    <script src="/js/countdown.js" is:inline></script>
 </html>
