@@ -1,10 +1,5 @@
 ---
 import DefaultLayout from '../layouts/DefaultLayout.astro';
-import { getCollection } from 'astro:content';
-
-const featured = (await getCollection('project', ({ data }) => data.featured))
-	.sort((a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0))
-	.slice(0, 4);
 ---
 
 <DefaultLayout
@@ -26,22 +21,15 @@ const featured = (await getCollection('project', ({ data }) => data.featured))
 		.quick-links a {
 			display: inline-block;
 			padding: 0.45em 1em;
+			border: 1px solid #000;
 			border-radius: 8px;
-			background: var(--accent);
-			color: white;
+			background: transparent;
+			color: #000;
 			text-decoration: none;
 		}
-		.quick-links a.secondary {
-			background: transparent;
-			border: 1px solid var(--accent);
-			color: var(--accent);
-		}
 		.quick-links a:hover {
-			background: var(--accent-dark);
-			color: white;
-		}
-		.quick-links a.secondary:hover {
-			color: white;
+			background: #000;
+			color: #fff;
 		}
 		section {
 			margin-top: 2.5em;
@@ -64,7 +52,7 @@ const featured = (await getCollection('project', ({ data }) => data.featured))
 			width: 13px;
 			height: 13px;
 			border-radius: 50%;
-			background: var(--accent);
+			background: #000;
 		}
 		.timeline .diploma {
 			display: block;
@@ -78,49 +66,6 @@ const featured = (await getCollection('project', ({ data }) => data.featured))
 			display: block;
 			font-size: 0.9em;
 			color: rgb(var(--gray));
-		}
-		.featured-grid {
-			display: grid;
-			grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-			gap: 1rem;
-			list-style: none;
-			margin: 0;
-			padding: 0;
-		}
-		.project-card {
-			display: flex;
-			flex-direction: column;
-			gap: 0.4em;
-			height: 100%;
-			padding: 1em;
-			border: 1px solid rgb(var(--gray-light));
-			border-radius: 12px;
-			color: inherit;
-			text-decoration: none;
-			transition: box-shadow 0.2s ease, transform 0.2s ease;
-		}
-		.project-card:hover {
-			box-shadow: var(--box-shadow);
-			transform: translateY(-2px);
-		}
-		.project-card h3 {
-			margin: 0;
-			font-size: 1.15rem;
-			line-height: 1.3;
-		}
-		.project-card p {
-			margin: 0;
-			font-size: 0.9rem;
-			line-height: 1.5;
-			color: rgb(var(--gray-dark));
-		}
-		.project-card .meta {
-			margin-top: auto;
-			font-size: 0.8rem;
-			color: rgb(var(--gray));
-		}
-		.more-link {
-			margin-top: 1.5em;
 		}
 		.stats figure {
 			margin: 1.5em 0;
@@ -139,14 +84,8 @@ const featured = (await getCollection('project', ({ data }) => data.featured))
 			gestion et optimisation des bases de données, conception d'architectures robustes et résolution de
 			problèmes complexes.
 		</p>
-		<p>
-			En alternance chez <strong>Salamandre, solutions logicielles</strong> (Toulouse), je travaille sur
-			Delphi, FastReport et Firebird, notamment autour de la génération d'états et des données côté
-			client et serveur.
-		</p>
 		<div class="quick-links">
 			<a href="/projects/">Voir mes projets</a>
-			<a class="secondary" href="/CV_FAURE_Adrien.pdf">Télécharger mon CV (PDF)</a>
 		</div>
 	</div>
 
@@ -163,30 +102,7 @@ const featured = (await getCollection('project', ({ data }) => data.featured))
 				<span class="school">IUT de Blagnac</span>
 				<span class="years">2023 – 2026</span>
 			</li>
-			<li>
-				<span class="diploma">Baccalauréat mention Bien</span>
-				<span class="school">Lycée Stéphane Hessel</span>
-				<span class="years">2020 – 2023</span>
-			</li>
 		</ul>
-	</section>
-
-	<section>
-		<h2>Projets sélectionnés</h2>
-		<ul class="featured-grid">
-			{
-				featured.map((project) => (
-					<li>
-						<a class="project-card" href={`/projects/${project.slug}/`}>
-							<h3>{project.data.title}</h3>
-							<p>{project.data.description}</p>
-							<span class="meta">{project.data.period}</span>
-						</a>
-					</li>
-				))
-			}
-		</ul>
-		<p class="more-link"><a href="/projects/">Tous les projets →</a></p>
 	</section>
 
 	<section class="stats">

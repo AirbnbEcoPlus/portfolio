@@ -5,7 +5,6 @@ stack: ["Java 21", "Spring Boot 3.4", "Spring Security", "JPA", "JTE", "Tailwind
 period: "2026 – aujourd'hui"
 category: "personnel"
 date: 2026-06-01
-featured: true
 ---
 
 - Architecture multi-modules : un module `plugin-api` et des plugins JAR activables par tenant.

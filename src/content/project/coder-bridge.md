@@ -7,7 +7,6 @@ stack: ["Tauri v2", "Rust", "React", "adb", "SSH", "GitHub Actions"]
 period: "2026"
 category: "personnel"
 date: 2026-12-10
-featured: true
 ---
 
 - Application desktop Tauri v2 + Rust reliant un téléphone Android en USB local à un workspace Coder distant, sans `adb connect` ni `adb tcpip`.

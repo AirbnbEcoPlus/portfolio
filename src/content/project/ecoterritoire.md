@@ -5,7 +5,6 @@ stack: ["Python", "FastAPI", "PostgreSQL/PostGIS", "InfluxDB", "Redis", "Docker"
 period: "2026"
 category: "universitaire"
 date: 2026-06-15
-featured: true
 ---
 
 - API FastAPI, base PostgreSQL/PostGIS, InfluxDB et application Flutter.
