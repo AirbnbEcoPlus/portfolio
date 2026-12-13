@@ -2,61 +2,213 @@
 import BaseHead from '../../components/BaseHead.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
+import { SITE_DESCRIPTION } from '../../consts';
 import { getCollection } from 'astro:content';
 
-const posts = await getCollection('project')
+const posts = (await getCollection('project')).sort(
+	(a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0)
+);
+
+const categories = [
+	{ id: 'professionnel', label: 'Professionnel' },
+	{ id: 'universitaire', label: 'Universitaire' },
+	{ id: 'personnel', label: 'Personnel' },
+] as const;
+
+const groups = categories
+	.map((category) => ({
+		...category,
+		projects: posts.filter((project) => project.data.category === category.id),
+	}))
+	.filter((group) => group.projects.length > 0);
+
+const otherRepos = [
+	{
+		name: 'Blockbreaker',
+		description: 'Projet de jeu en Java, commencé en 2021.',
+		link: 'https://github.com/AirbnbEcoPlus/Blockbreaker',
+	},
+	{
+		name: 'Arduino-Code-DFRobot-Quad-DC-Motor-Driver',
+		description: 'Code Arduino en C++ pour un driver de quatre moteurs DC DFRobot.',
+		link: 'https://github.com/AirbnbEcoPlus/Arduino-Code-DFRobot-Quad-DC-Motor-Driver',
+	},
+	{
+		name: 'data-hygiene-starter-kit',
+		description:
+			'Kit de départ pour un exercice de surveillance de la qualité des données : données de vente synthétiques, problèmes injectés et PostgreSQL local.',
+		link: 'https://github.com/AirbnbEcoPlus/data-hygiene-starter-kit',
+	},
+	{
+		name: 'delphi-wakatime',
+		description:
+			'Plugin Delphi pour le suivi automatique du temps et des métriques de programmation.',
+		link: 'https://github.com/AirbnbEcoPlus/delphi-wakatime',
+	},
+	{
+		name: 'dotfiles',
+		description: 'Configuration personnelle pour Sway, Neovim, i3 et divers outils.',
+		link: 'https://github.com/AirbnbEcoPlus/dotfiles',
+	},
+];
+
+function hash(value: string) {
+	let result = 0;
+	for (let index = 0; index < value.length; index++) {
+		result = (result * 31 + value.charCodeAt(index)) >>> 0;
+	}
+	return result;
+}
+
+function initials(title: string) {
+	const words = title.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
+	return words
+		.slice(0, 2)
+		.map((word) => word[0].toUpperCase())
+		.join('');
+}
+
+function fallbackStyle(slug: string) {
+	const hue = hash(slug) % 360;
+	return `background: linear-gradient(135deg, hsl(${hue} 55% 45%), hsl(${(hue + 45) % 360} 60% 28%));`;
+}
 ---
 
 <!doctype html>
 <html lang="fr">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title="Projets | Adrien FAURÉ" description={SITE_DESCRIPTION} />
 		<style>
 			main {
-				width: 1300px;
+				width: auto;
+				max-width: 1200px;
+				margin: auto;
+				padding: 3em 1em;
 			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
+			.intro {
+				max-width: 46em;
+				margin: 0 auto 2.5em;
+				text-align: center;
+			}
+			section + section {
+				margin-top: 3em;
+			}
+			.section-title {
+				text-align: center;
+				margin-bottom: 1.5em;
+			}
+			.grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+				gap: 1.5rem;
+				list-style: none;
 				margin: 0;
 				padding: 0;
 			}
-			ul li {
-				width: calc(32% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
+			.card {
+				background: #fff;
+				border: 1px solid rgb(var(--gray-light));
 				border-radius: 12px;
+				overflow: hidden;
+				transition: box-shadow 0.2s ease, transform 0.2s ease;
 			}
-			ul li a {
+			.card:hover {
+				box-shadow: var(--box-shadow);
+				transform: translateY(-2px);
+			}
+			.card-link {
+				display: flex;
+				flex-direction: column;
+				height: 100%;
+				color: inherit;
+				text-decoration: none;
+			}
+			.card-media {
+				display: block;
+				width: 100%;
+				aspect-ratio: 16 / 9;
+				object-fit: cover;
+				border-radius: 0;
+			}
+			.card-fallback {
+				display: grid;
+				place-items: center;
+				width: 100%;
+				aspect-ratio: 16 / 9;
+				color: #fff;
+				font-size: 2.5rem;
+				font-weight: 700;
+				letter-spacing: 0.05em;
+			}
+			.card-body {
+				display: flex;
+				flex-direction: column;
+				gap: 0.5em;
+				padding: 1em;
+			}
+			.card-title {
+				margin: 0;
+				font-size: 1.25rem;
+				line-height: 1.25;
+			}
+			.card-description {
+				margin: 0;
+				font-size: 0.95rem;
+				line-height: 1.5;
+				color: rgb(var(--gray-dark));
+			}
+			.card-stack {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.35em;
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			.card-stack li {
+				padding: 0.1em 0.6em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 999px;
+				font-size: 0.75rem;
+				line-height: 1.6;
+			}
+			.card-period {
+				margin: auto 0 0;
+				font-size: 0.8rem;
+				color: rgb(var(--gray));
+			}
+			.other-list {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+				gap: 0.75rem 1.5rem;
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			.other-list li {
+				padding: 0.75em 1em;
+				border-left: 3px solid rgb(var(--gray-light));
+			}
+			.other-list strong {
 				display: block;
 			}
-			.title {
-                text-align: center;
-				color: black;
-				line-height: 1;
+			.other-list p {
+				margin: 0.15em 0 0.35em;
+				font-size: 0.9rem;
+				line-height: 1.5;
+				color: rgb(var(--gray-dark));
 			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: black;
+			.other-list a {
+				font-size: 0.85rem;
 			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
+			.all-link {
+				margin-top: 2.5em;
+				text-align: center;
 			}
 			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
+				.grid,
+				.other-list {
+					grid-template-columns: 1fr;
 				}
 			}
 		</style>
@@ -64,20 +216,84 @@ const posts = await getCollection('project')
 	<body>
 		<Header />
 		<main>
+			<div class="intro">
+				<h1>Projets</h1>
+				<p>
+					Une sélection de projets backend, infrastructure, web et mobile, classés par contexte.
+				</p>
+			</div>
+
+			{
+				groups.map((group) => (
+					<section>
+						<h2 class="section-title">{group.label}</h2>
+						<ul class="grid">
+							{group.projects.map((project) => {
+								const shownStack = project.data.stack.slice(0, 4);
+								const extraStack = project.data.stack.length - shownStack.length;
+								return (
+									<li class="card">
+										<a class="card-link" href={`/projects/${project.slug}/`}>
+											{project.data.heroImage ? (
+												<img
+													class="card-media"
+													width={640}
+													height={360}
+													src={project.data.heroImage}
+													alt={project.data.title}
+													loading="lazy"
+												/>
+											) : (
+												<div
+													class="card-fallback"
+													style={fallbackStyle(project.slug)}
+													aria-hidden="true"
+												>
+													{initials(project.data.title)}
+												</div>
+											)}
+											<div class="card-body">
+												<h3 class="card-title">{project.data.title}</h3>
+												<p class="card-description">{project.data.description}</p>
+												{shownStack.length > 0 && (
+													<ul class="card-stack">
+														{shownStack.map((tech) => (
+															<li>{tech}</li>
+														))}
+														{extraStack > 0 && <li>+{extraStack}</li>}
+													</ul>
+												)}
+												{project.data.period && (
+													<p class="card-period">{project.data.period}</p>
+												)}
+											</div>
+										</a>
+									</li>
+								);
+							})}
+						</ul>
+					</section>
+				))
+			}
+
 			<section>
-				<ul>
+				<h2 class="section-title">Autres expérimentations</h2>
+				<ul class="other-list">
 					{
-						posts.map((project) => (
+						otherRepos.map((repo) => (
 							<li>
-								<a href={`/projects/${project.slug}/`}>
-									<img width={720} height={360} src={project.data.heroImage} alt={project.data.title} />
-									<h4 class="title">{project.data.title}</h4>
+								<strong>{repo.name}</strong>
+								<p>{repo.description}</p>
+								<a href={repo.link} target="_blank" rel="noopener noreferrer">
+									Voir le dépôt ↗
 								</a>
 							</li>
 						))
 					}
 				</ul>
 			</section>
+
+			<p class="all-link"><a href="/">Retour à l'accueil</a></p>
 		</main>
 		<Footer />
 	</body>
