@@ -9,19 +9,6 @@ const posts = (await getCollection('project')).sort(
 	(a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0)
 );
 
-const categories = [
-	{ id: 'professionnel', label: 'Professionnel' },
-	{ id: 'universitaire', label: 'Universitaire' },
-	{ id: 'personnel', label: 'Personnel' },
-] as const;
-
-const groups = categories
-	.map((category) => ({
-		...category,
-		projects: posts.filter((project) => project.data.category === category.id),
-	}))
-	.filter((group) => group.projects.length > 0);
-
 function hash(value: string) {
 	let result = 0;
 	for (let index = 0; index < value.length; index++) {
@@ -39,8 +26,8 @@ function initials(title: string) {
 }
 
 function fallbackStyle(slug: string) {
-	const shade = 18 + (hash(slug) % 12);
-	return `background: linear-gradient(135deg, hsl(0 0% ${shade + 12}%), hsl(0 0% ${shade}%));`;
+	const shade = 16 + (hash(slug) % 10);
+	return `background: linear-gradient(135deg, hsl(0 0% ${shade + 10}%), hsl(0 0% ${shade}%));`;
 }
 ---
 
@@ -50,110 +37,63 @@ function fallbackStyle(slug: string) {
 		<BaseHead title="Projets | Adrien FAURÉ" description={SITE_DESCRIPTION} />
 		<style>
 			main {
-				width: auto;
-				max-width: 1200px;
-				margin: auto;
-				padding: 3em 1em;
+				width: 1300px;
 			}
-			.intro {
-				max-width: 46em;
-				margin: 0 auto 2.5em;
-				text-align: center;
-			}
-			section + section {
-				margin-top: 3em;
-			}
-			.section-title {
-				text-align: center;
-				margin-bottom: 1.5em;
-			}
-			.grid {
-				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-				gap: 1.5rem;
-				list-style: none;
+			ul {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 2rem;
+				list-style-type: none;
 				margin: 0;
 				padding: 0;
 			}
-			.card {
-				background: #fff;
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 12px;
-				overflow: hidden;
-				transition: box-shadow 0.2s ease, transform 0.2s ease;
+			ul li {
+				width: calc(32% - 1rem);
 			}
-			.card:hover {
-				box-shadow: var(--box-shadow);
-				transform: translateY(-2px);
-			}
-			.card-link {
-				display: flex;
-				flex-direction: column;
-				height: 100%;
-				color: inherit;
+			ul li * {
 				text-decoration: none;
+				transition: 0.2s ease;
 			}
-			.card-media {
+			ul li img,
+			.fallback {
 				display: block;
 				width: 100%;
-				aspect-ratio: 16 / 9;
+				aspect-ratio: 2 / 1;
 				object-fit: cover;
-				border-radius: 0;
+				margin-bottom: 0.5rem;
+				border-radius: 12px;
 			}
-			.card-fallback {
+			.fallback {
 				display: grid;
 				place-items: center;
-				width: 100%;
-				aspect-ratio: 16 / 9;
 				color: #fff;
-				font-size: 2.5rem;
+				font-size: 2.25rem;
 				font-weight: 700;
 				letter-spacing: 0.05em;
 			}
-			.card-body {
-				display: flex;
-				flex-direction: column;
-				gap: 0.5em;
-				padding: 1em;
+			ul li a {
+				display: block;
 			}
-			.card-title {
-				margin: 0;
-				font-size: 1.25rem;
-				line-height: 1.25;
-			}
-			.card-description {
-				margin: 0;
-				font-size: 0.95rem;
-				line-height: 1.5;
-				color: rgb(var(--gray-dark));
-			}
-			.card-stack {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.35em;
-				list-style: none;
-				margin: 0;
-				padding: 0;
-			}
-			.card-stack li {
-				padding: 0.1em 0.6em;
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 999px;
-				font-size: 0.75rem;
-				line-height: 1.6;
-			}
-			.card-period {
-				margin: auto 0 0;
-				font-size: 0.8rem;
-				color: rgb(var(--gray));
-			}
-			.all-link {
-				margin-top: 2.5em;
+			.title {
 				text-align: center;
+				color: black;
+				line-height: 1.2;
+			}
+			ul li a:hover h4,
+			ul li a:hover .date {
+				color: black;
+			}
+			ul a:hover img,
+			ul a:hover .fallback {
+				box-shadow: var(--box-shadow);
 			}
 			@media (max-width: 720px) {
-				.grid {
-					grid-template-columns: 1fr;
+				ul {
+					gap: 0.5em;
+				}
+				ul li {
+					width: 100%;
+					text-align: center;
 				}
 			}
 		</style>
@@ -161,67 +101,36 @@ function fallbackStyle(slug: string) {
 	<body>
 		<Header />
 		<main>
-			<div class="intro">
-				<h1>Projets</h1>
-				<p>
-					Une sélection de projets backend, infrastructure, web et mobile, classés par contexte.
-				</p>
-			</div>
-
-			{
-				groups.map((group) => (
-					<section>
-						<h2 class="section-title">{group.label}</h2>
-						<ul class="grid">
-							{group.projects.map((project) => {
-								const shownStack = project.data.stack.slice(0, 4);
-								const extraStack = project.data.stack.length - shownStack.length;
-								return (
-									<li class="card">
-										<a class="card-link" href={`/projects/${project.slug}/`}>
-											{project.data.heroImage ? (
-												<img
-													class="card-media"
-													width={640}
-													height={360}
-													src={project.data.heroImage}
-													alt={project.data.title}
-													loading="lazy"
-												/>
-											) : (
-												<div
-													class="card-fallback"
-													style={fallbackStyle(project.slug)}
-													aria-hidden="true"
-												>
-													{initials(project.data.title)}
-												</div>
-											)}
-											<div class="card-body">
-												<h3 class="card-title">{project.data.title}</h3>
-												<p class="card-description">{project.data.description}</p>
-												{shownStack.length > 0 && (
-													<ul class="card-stack">
-														{shownStack.map((tech) => (
-															<li>{tech}</li>
-														))}
-														{extraStack > 0 && <li>+{extraStack}</li>}
-													</ul>
-												)}
-												{project.data.period && (
-													<p class="card-period">{project.data.period}</p>
-												)}
-											</div>
-										</a>
-									</li>
-								);
-							})}
-						</ul>
-					</section>
-				))
-			}
-
-			<p class="all-link"><a href="/">Retour à l'accueil</a></p>
+			<section>
+				<ul>
+					{
+						posts.map((project) => (
+							<li>
+								<a href={`/projects/${project.slug}/`}>
+									{project.data.heroImage ? (
+										<img
+											width={720}
+											height={360}
+											src={project.data.heroImage}
+											alt={project.data.title}
+											loading="lazy"
+										/>
+									) : (
+										<div
+											class="fallback"
+											style={fallbackStyle(project.slug)}
+											aria-hidden="true"
+										>
+											{initials(project.data.title)}
+										</div>
+									)}
+									<h4 class="title">{project.data.title}</h4>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
 		</main>
 		<Footer />
 	</body>

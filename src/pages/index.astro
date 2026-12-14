@@ -1,137 +1,36 @@
 ---
-import DefaultLayout from '../layouts/DefaultLayout.astro';
+import Layout from '../layouts/DefaultLayout.astro';
 ---
 
-<DefaultLayout
-	title="Adrien FAURÉ | Portfolio"
+<Layout
+	title="Adrien FAURÉ"
 	description="Portfolio d'Adrien FAURÉ, étudiant en M1 Architecte Logiciel à La Rochelle : projets backend, infrastructure et mobile."
 	heroImage="/indexcover.jpg"
 	heroAlt="Illustration : boucle de code « while (alive) { eat(); sleep(); code(); repeat(); } » sur fond sombre"
 >
-	<style>
-		.presentation p {
-			margin-bottom: 1.2em;
-		}
-		.quick-links {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.75em;
-			margin: 1.5em 0 2.5em;
-		}
-		.quick-links a {
-			display: inline-block;
-			padding: 0.45em 1em;
-			border: 1px solid #000;
-			border-radius: 8px;
-			background: transparent;
-			color: #000;
-			text-decoration: none;
-		}
-		.quick-links a:hover {
-			background: #000;
-			color: #fff;
-		}
-		section {
-			margin-top: 2.5em;
-		}
-		.timeline {
-			list-style: none;
-			margin: 0;
-			padding: 0;
-			border-left: 3px solid rgb(var(--gray-light));
-		}
-		.timeline li {
-			position: relative;
-			padding: 0 0 1.25em 1.5em;
-		}
-		.timeline li::before {
-			content: '';
-			position: absolute;
-			left: -8px;
-			top: 0.35em;
-			width: 13px;
-			height: 13px;
-			border-radius: 50%;
-			background: #000;
-		}
-		.timeline .diploma {
-			display: block;
-			font-weight: 700;
-		}
-		.timeline .school {
-			display: block;
-			color: rgb(var(--gray-dark));
-		}
-		.timeline .years {
-			display: block;
-			font-size: 0.9em;
-			color: rgb(var(--gray));
-		}
-		.stats figure {
-			margin: 1.5em 0;
-		}
-		.stats img {
-			display: block;
-			max-width: 100%;
-			border-radius: 8px;
-		}
-	</style>
+	<p>
+		Je suis actuellement étudiant en <b>M1 Architecte Logiciel</b> à La Rochelle Université, avec un
+		intérêt particulier pour le développement backend. Cet intérêt vient de ma passion pour la gestion
+		et l'optimisation des bases de données, la conception d'architectures robustes et la résolution de
+		problèmes complexes au cœur des applications.
+	</p>
 
-	<div class="presentation">
-		<p>
-			Je suis <strong>Adrien FAURÉ</strong>, étudiant en <strong>M1 Architecte Logiciel</strong> à La
-			Rochelle Université. Je m'intéresse particulièrement au backend et à l'architecture logicielle :
-			gestion et optimisation des bases de données, conception d'architectures robustes et résolution de
-			problèmes complexes.
-		</p>
-		<div class="quick-links">
-			<a href="/projects/">Voir mes projets</a>
-		</div>
-	</div>
-
-	<section>
-		<h2>Parcours</h2>
-		<ul class="timeline">
-			<li>
-				<span class="diploma">Master Architecte Logiciel</span>
-				<span class="school">La Rochelle Université</span>
-				<span class="years">2026 – 2028</span>
-			</li>
-			<li>
-				<span class="diploma">BUT Informatique</span>
-				<span class="school">IUT de Blagnac</span>
-				<span class="years">2023 – 2026</span>
-			</li>
-		</ul>
-	</section>
-
-	<section class="stats">
-		<h2>Statistiques de code</h2>
-		<p>
-			Suivi de mon activité de programmation avec
-			<a href="https://wakatime.com/@ceb0a75a-8f2b-44a2-a5c3-7d734dcb27b3">WakaTime</a>.
-		</p>
-		<p>
-			<a href="https://wakatime.com/@ceb0a75a-8f2b-44a2-a5c3-7d734dcb27b3">
-				<img
-					src="https://wakatime.com/badge/user/ceb0a75a-8f2b-44a2-a5c3-7d734dcb27b3.svg"
-					alt="Temps total de code enregistré par WakaTime depuis avril 2022"
-				/>
-			</a>
-		</p>
-		<figure>
-			<img
-				src="https://wakatime.com/share/@AirbnbEcoPlus/b148646a-db63-4d03-8ab4-c0f309fb46dc.svg"
-				alt="Répartition du temps de code par langage sur WakaTime"
-				loading="lazy"
-			/>
-		</figure>
-		<figure>
-			<img
-				src="https://wakatime.com/share/@AirbnbEcoPlus/66e7f8be-5fbb-4ef6-a72c-8d75ecb361c8.svg"
-				alt="Activité de code quotidienne sur WakaTime"
-				loading="lazy"
-			/>
-		</figure>
-	</section>
-</DefaultLayout>
+	<h3>Mon Parcours</h3>
+	<h6><b>BUT Informatique Blagnac</b> / 2023 - 2026</h6>
+	<h6><b>Master Architecte Logiciel La Rochelle</b> / 2026 - 2028</h6>
+	<br />
+	<h3>Mes Statistiques</h3>
+	<h6>Suivi de mon activité de programmation avec WakaTime.</h6>
+	<a href="https://wakatime.com/@ceb0a75a-8f2b-44a2-a5c3-7d734dcb27b3">
+		<img
+			src="https://wakatime.com/badge/user/ceb0a75a-8f2b-44a2-a5c3-7d734dcb27b3.svg"
+			alt="Temps total de code enregistré par WakaTime depuis avril 2022"
+		/>
+	</a>
+	<figure>
+		<embed src="https://wakatime.com/share/@AirbnbEcoPlus/b148646a-db63-4d03-8ab4-c0f309fb46dc.svg" />
+	</figure>
+	<figure>
+		<embed src="https://wakatime.com/share/@AirbnbEcoPlus/66e7f8be-5fbb-4ef6-a72c-8d75ecb361c8.svg" />
+	</figure>
+</Layout>
