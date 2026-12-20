@@ -7,6 +7,6 @@ category: "personnel"
 date: 2026-06-01
 ---
 
-- Architecture multi-modules : un module `plugin-api` et des plugins JAR activables par tenant.
-- Gestion multi-tenant avec Spring Security et Keycloak.
-- Industrialisation : Gradle, Docker, CI Jenkins et tests JUnit.
+- Architecture modulaire avec un module `plugin-api` définissant les contrats d'intégration et des plugins JAR activables de façon indépendante pour chaque tenant.
+- Isolation des tenants et gestion fine des droits avec Spring Security et Keycloak, selon les organisations et les utilisateurs connectés.
+- Industrialisation complète avec des builds Gradle reproductibles, des environnements Docker et une chaîne CI Jenkins intégrant les tests JUnit.

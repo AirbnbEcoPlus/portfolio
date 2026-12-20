@@ -185,6 +185,4 @@ Il ne manque plus qu'une interface qui me félicite avec des badges à chaque pl
 
 Bon ben voilà, j’ai présenté ma petite fierté du moment… sachant très bien que dans quatre mois, je serai reparti pour tout effacer/reconstruire dans une quête sans fin de “plus de perfs” ou “encore plus souple”. On se rassure comme on peut. 
 
-Cet article a été rédigé à quatre mains avec GPT-4, ce qui m’a coûté la fortune de 0,6 centime. À ce rythme, la prochaine fois, je tente la sueur, le courage, et zéro IA. (À suivre…)
-
-Si tu lis ça dans six mois, parie sur le fait que j’ai déjà tout modifié trois fois. Bref, à bientôt pour le compte-rendu du prochain démontage.
+Cet article a été rédigé à quatre mains avec GPT-4, ce qui m’a coûté la fortune de 0,6 centime. À ce rythme, la prochaine fois, je tente la sueur, le courage, et zéro IA.

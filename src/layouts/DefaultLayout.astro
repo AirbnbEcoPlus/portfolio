@@ -8,12 +8,13 @@ interface Props {
 	description: string;
 	heroImage?: string;
 	heroAlt?: string;
+	lang?: string;
 }
 
-const { title, description, heroImage, heroAlt = title } = Astro.props;
+const { title, description, heroImage, heroAlt = title, lang = 'fr' } = Astro.props;
 ---
 
-<html lang="fr">
+<html lang={lang}>
 	<head>
 		<BaseHead title={title} description={description} image={heroImage} />
 		<style>

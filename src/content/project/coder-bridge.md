@@ -9,6 +9,4 @@ category: "personnel"
 date: 2026-12-10
 ---
 
-- Application desktop Tauri v2 + Rust reliant un téléphone Android en USB local à un workspace Coder distant, sans `adb connect` ni `adb tcpip`.
-- Tunnel SSH inverse : le client adb du workspace voit le téléphone comme un appareil USB normal (`adb devices`, `scrcpy`, `logcat`, Gradle, Android Studio).
-- CI GitHub Actions verte et releases automatiques en `.deb`, `.rpm` et AppImage.
+Coder-Bridge est une application permettant de connecter un téléphone Android branché en USB à l’environnement distant Coder. Concrètement, elle ouvre un tunnel SSH inversé et transmet le serveur ADB du client directement dans cet environnement distant.

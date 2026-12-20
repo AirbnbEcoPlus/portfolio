@@ -1,0 +1,113 @@
+---
+title: "Mon infrastructure pour le code agentique"
+description: "Zoom sur l'utilisation d'OpenCode avec OmniRoute et OpenClaw"
+pubDate: 20/12/2026
+heroImage: "/blog/proxmox/cover.png"
+---
+
+Quand je regarde comment le monde du dev évolue vers l'intelligence artificielle, et surtout cette mode de l'agentique où tu regardes ton terminal coder tout seul en priant pour qu'il ne réécrive pas ton backend en COBOL, je me suis dit qu'il fallait sérieusement que je me forme dedans.
+
+Sauf que j'avais une grosse angoisse : voir mon workflow se transformer en boîte noire magique et perdre tout contrôle sur mon code. (Déjà que je ne comprends plus mes propres commits de la semaine dernière, si une IA s'y met aussi, on est mal barrés.)
+
+Et puis j'ai eu un éclair de lucidité : quitte à ce que ça devienne une boîte noire, pourquoi ne pas construire ma propre boîte noire ?
+
+Petit flex totalement gratuit au passage : j'ai fait partie des tout premiers inscrits à la bêta de ChatGPT. Est-ce que j'en ai profité pour devenir un génie de l'algo ? Absolument pas. Je ne l'ai vraiment adopté pour le code que très récemment, après avoir sûrement passé trois ans à lui demander des vannes douteuses et le temps de cuisson d'un œuf mollet.
+
+Mon avis, qui n'engage que moi (et mon petit ego) : il va falloir continuer à apprendre dans son coin, et même redoubler d'effort pour suivre le rythme « qu'elle » impose. Dans les mains d'un dev expérimenté, l'IA peut faire des miracles. Dans les mains de quelqu'un qui copie-colle sans regarder, ça ressemble surtout à un générateur de bugs impeccablement indentés.
+
+Bref, du coup, comme je suis un junior pas franchement expérimenté, voici un petit tuto pour construire sa propre boîte noire IA agentique. Garantie 100 % efficace, surtout le jour de la démo de prod où elle supprimera fièrement toute son infrastructure en direct.
+
+Comme tout bon projet monté tard le soir, j'avais quelques contraintes ultra strictes :
+
+- Une indépendance totale : pouvoir virer et remplacer n'importe quel outil du jour au lendemain dès qu'il décide de passer à un abonnement à 200 balles par mois ;
+- Que ça coûte le moins cher possible (mon banquier m'a regardé avec une larme de fierté).
+
+Bon, j'avoue, j'avais un tout petit coup de pouce : un serveur pas trop cher de 80 cœurs et 614 Go de RAM. Oui, la petite machine modeste que tout le monde garde évidemment entre son grille-pain et sa multiprise. Pas de panique cela dit : en vrai, toute l'infrastructure présentée ici tient largement sur un PC perso normal, et certaines briques ne sont même pas indispensables.
+
+## Le routeur du RAT (OmniRoute)
+
+Un beau jour, telle une pièce de deux euros tombée du camion devant une boulangerie, j'ai découvert l'existence d'OmniRoute.
+
+C'est un routeur LLM : son métier, c'est d'agréger plein de services d'IA au même endroit. Leur slogan m'a vendu du rêve instantanément, on dirait un gourou motivé sur LinkedIn : *« Never stop coding. Smart routing to FREE & low-cost AI models with automatic fallback. »* Il ne m'en fallait pas plus : hop, enfermé dans une VM avant qu'il ne change d'avis.
+
+En gros, le truc vient avec toute une liste de providers gratuits. Tu passes une soirée palpitante à créer des comptes partout (en croisant les doigts pour que ta boîte spam survive), et techniquement tu peux gratter jusqu'à 1,6 milliard de tokens par mois. Oui, milliard. De quoi faire réécrire l'intégralité de Wikipédia en Rust par une IA en roue libre.
+
+Après le setup, franchement, c'était l'euphorie. Même en tombant parfois sur des petits modèles qui donnent l'impression de coder avec des moufles, ça tournait ! J'avais du crédit gratuit et des réponses tout à fait honorables pour mon usage. Le rêve ultime du rat venait de prendre vie.
+
+## Arrive l'exécuteur
+
+Avoir des tokens gratuits, c'est mignon, mais ça ne va pas tout coder tout seul. Il fallait donc quelqu'un pour tenir la pelle.
+
+### OpenCode
+
+OpenCode est à la barre pour coder : lui, c'est le centre névralgique de l'opération. Il apporte le contexte de base du projet et exécute directement les modifications dans le code. En gros, c'est lui qui transpire sur le clavier pendant que je sirote un café en hochant la tête d'un air savant.
+
+#### OpenChamber
+
+Parce que regarder des logs défiler dans un terminal ça fait très pirate dans un film des années 2000, mais qu'au quotidien un peu de confort ne fait pas de mal, j'ai posé OpenChamber par-dessus. C'est une interface super complète pour OpenCode avec plein de fonctionnalités bien pratiques, notamment les worktrees. Idéal pour lancer trois agents sur trois branches différentes et contempler le chaos en haute définition.
+
+## Les environnements Coder
+
+Comme mes agents n'ont pas droit aux RTT et que j'avais envie que ça tourne H24, j'ai une VM qui me déploie des environnements de code à la volée. Résultat : je peux interagir avec eux et me connecter à distance depuis n'importe où, tant que le VPN ne décide pas de partir en grève.
+
+## OpenClaw
+
+Là, on passe au cerveau du bordel (ou au potentiel méchant de film de SF, au choix). Personnalisé aux petits oignons, OpenClaw contrôle Coder, mes tâches et toute la logique. Comme un chef de projet qui n'aurait jamais connu le concept de sommeil, il pilote trois sous-agents :
+
+- **Nyx**, le bras armé qui s'occupe de l'exécution : c'est lui qui met les mains dans le cambouis et qui signe officiellement les commits. (Très pratique pour avoir un coupable tout trouvé quand la prod brûle.)
+- **Suki**, le directeur artistique, directement branché à ComfyUI pour gérer toute la génération de design. Histoire que mes applis arrêtent enfin de ressembler à un portail administratif de 1998.
+- **Et le troisième**, le comptable de l'ombre qui gère l'administratif et le budget. Il est tellement discret que je ne lui ai même pas donné de prénom. En même temps, surveiller un budget de zéro euro, ça doit laisser pas mal de temps libre.
+
+Leur routine quotidienne est à la fois géniale et légèrement vexante pour mon ego. Chaque jour, ils prennent quelques minutes pour me proposer des fonctionnalités intéressantes. Ils ouvrent leurs propres issues, et moi, tel un empereur romain un peu fatigué, je lève ou je baisse le pouce. Si je valide, ça code, ça signe le commit, et je peux même leur demander de déployer un projet en prod tout seul. Ah oui, détail amusant : ils ont carrément les clés pour lancer leur propre VM sur le cluster. Franchement, qu'est-ce qui pourrait mal se passer ?
+
+## Ça fait beaucoup de `open*` ?
+
+Oui, je sais, à ce stade on dirait que j'essaie de monter une secte autour du mot open. Mais la quasi-totalité de ces briques sont des projets 100 % gratuits, et elles sont tellement bien intégrées entre elles qu'on croirait presque qu'il y avait un plan dès le départ.
+
+## Et niveau sécurité ?
+
+Bon, on va arrêter de rire cinq secondes : c'est un énorme problème.
+
+OpenClaw est le point d'entrée de tout le château fort. Donner les clés du cluster à un agent autonome, c'est un peu comme filer les identifiants root de la prod à un stagiaire hyper motivé en lui disant « amuse-toi bien, j'ai confiance ». Si quelqu'un arrive à en prendre le contrôle un jour, ce ne sera pas un simple incident, ce sera un feu d'artifice dans le salon et un très long week-end à tout réinstaller en pleurant.
+
+Pour limiter la casse (enfin, j'essaie), je m'en tiens à quelques règles de survie :
+
+- **Rien n'est exposé publiquement** : tout est planqué derrière le VPN. Sans le ticket d'entrée, impossible de taper directement sur OpenClaw, Coder ou OmniRoute.
+- **Cloisonnement par VM et droits limités** : les clés données aux sous-agents ne sont pas censées leur permettre de raser tout le cluster d'un seul coup. En théorie.
+- **Backups et snapshots avant les gros chantiers** : merci Proxmox, parce que remonter le temps en deux clics quand Nyx décide qu'un dossier vital « prenait de la poussière », ça sauve des soirées.
+- **Validation humaine sur ce qui compte** : ils ouvrent des issues, ils proposent, ils s'agitent, mais c'est encore moi qui appuie sur le bouton rouge avant que ça parte en prod.
+
+Est-ce que c'est parfait ? Clairement pas. Est-ce que c'est un risque assumé au nom de la science et de la curiosité ? Totalement.
+
+## Conclusion
+
+Bon ben voilà, j'ai construit ma propre boîte noire à coups de projets open source, de tokens mendiés sur internet et d'un optimisme un peu trop débordant. Au final, j'ai un setup qui ne me coûte quasiment rien, que je peux démonter brique par brique si un outil me lâche demain, et qui m'aura forcé à vraiment comprendre comment tout s'articule sous le capot.
+
+Si tu lis ça dans six mois, parie ton PEL sur le fait que j'ai déjà tout migré sur une autre stack, que Suki passe ses journées à générer des memes douteux au lieu de faire du design, ou que j'ai trouvé un nouvel outil en `open*` encore plus instable à déployer un dimanche soir à 23 heures alors que mon réveil sonne à 7 heures.
+
+Bref, surveillez vos commits, et à bientôt pour le compte-rendu du prochain démontage.
+
+
+## La prochaine étape ?
+
+Évidemment, comme tout bon développeur qui reçoit zéro aide de son entreprise (à part un accès illimité à la machine à café et des tapes virtuelles dans le dos), j'ai fini par craquer et j'ai investi dans un abonnement. Mais pas Claude. Je suis resté très loin de la hype Claude et de son tarif qui donne des sueurs froides devant le rayon des pâtes. Moi, ce qui m'a toujours fait vibrer, c'est les alternatives peu coûteuses.
+
+C'est là que ma grande histoire d'amour avec DeepSeek a commencé. Le saint DeepSeek, qui pour 5 euros lâchés dans l'API te donne presque l'impression d'avoir l'illimité. Vu que j'allais faire tourner de l'agentique en boucle, il me fallait forcément des modèles pas chers. Et quoi de mieux pour un rat assumé que deux bons plans particulièrement généreux ?
+
+### OpenCode Go
+
+Le deal est ridiculement simple : tu poses 10 balles sur la table, ils te débloquent 100 balles de crédit sur DeepSeek. Ils ont vraiment le sens des bonnes affaires. À ce stade, j'ai presque l'impression de repartir avec la caisse sous le bras.
+
+### Command Code
+
+Même combat, même punition : 10 balles posées, 100 balles de crédit dans la poche.
+
+Je vous fais le résumé (mon troisième sous-agent comptable est tellement heureux d'avoir enfin de vrais chiffres à surveiller qu'il en pleure) : pour 20 euros par mois, j'ai accès à l'équivalent de 200 euros de crédit sur DeepSeek, qui est déjà l'une des API les moins chères du marché.
+
+Alors oui, on peut dire ce qu'on veut : leurs modèles ne sont pas encore tout à fait au niveau de Claude ou d'OpenAI sur tous les plans, mais pour leur catégorie, ils envoient carrément du lourd. J'ai donc décidé de tout miser là-dessus. Résultat : je peux vibecoder à l'infini, nuit et jour, sans voir mon compte en banque fondre comme un glaçon sur le capot d'un serveur.
+
+## Conclusion
+
+Bon ben voilà, j'ai construit ma propre boîte noire à coups de projets open source, de tokens mendiés sur internet et d'un optimisme un peu trop débordant. Au final, j'ai un setup qui ne me coûte quasiment rien, que je peux démonter brique par brique si un outil me lâche demain, et qui m'aura forcé à vraiment comprendre comment tout s'articule sous le capot.
+
+Si tu lis ça dans six mois, parie ton PEL sur le fait que j'ai déjà tout migré sur une autre stack, que Suki passe ses journées à générer des memes douteux au lieu de faire du design, ou que j'ai trouvé un nouvel outil en `open*` encore plus instable à déployer un dimanche soir à 23 heures alors que mon réveil sonne à 7 heures.
