@@ -1,4 +1,5 @@
 ---
+import type { MarkdownHeading } from 'astro';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -10,9 +11,27 @@ interface Props {
 	pubDate: Date;
 	updatedDate?: Date;
 	heroImage?: string;
+	headings?: MarkdownHeading[];
 }
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, headings = [] } = Astro.props;
+
+function selectTocHeadings(all: MarkdownHeading[]) {
+	// Priorité aux titres h2 à h4 ; si l'article n'a pas assez de titres à ce niveau,
+	// on élargit aux niveaux suivants pour les articles structurés en h4/h5/h6.
+	const ranges: [number, number][] = [
+		[2, 4],
+		[2, 5],
+		[2, 6],
+	];
+	for (const [min, max] of ranges) {
+		const selected = all.filter((heading) => heading.depth >= min && heading.depth <= max);
+		if (selected.length >= 3) return selected;
+	}
+	return [];
+}
+
+const toc = selectTocHeadings(headings);
 ---
 
 <html lang="fr">
@@ -33,11 +52,102 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				border-radius: 12px;
 				box-shadow: var(--box-shadow);
 			}
+			.article-layout {
+				display: grid;
+				grid-template-columns: minmax(0, 1200px) 240px;
+				justify-content: center;
+				gap: 2rem;
+				max-width: 1480px;
+				margin: 0 auto;
+			}
 			.prose {
+				grid-column: 1;
+				grid-row: 1;
 				width: 1200px;
-				max-width: calc(100% - 2em);
-				margin: auto;
+				max-width: 100%;
+				min-width: 0;
+				margin: 0 auto;
 				padding: 1em;
+			}
+			.prose :is(h2, h3, h4, h5, h6) {
+				scroll-margin-top: 1.5rem;
+			}
+			.toc-column {
+				grid-column: 2;
+				grid-row: 1;
+				align-self: start;
+				position: sticky;
+				top: 1.5rem;
+				width: 240px;
+				max-width: 100%;
+			}
+			.toc {
+				padding: 0.75em 1em;
+				border-left: 1px solid rgb(var(--gray-light));
+				font-size: 0.85rem;
+				line-height: 1.5;
+			}
+			.toc summary {
+				cursor: pointer;
+				font-weight: 700;
+				margin-bottom: 0.5em;
+			}
+			.toc ol {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			.toc li {
+				margin: 0;
+			}
+			.toc a {
+				display: block;
+				padding: 0.15em 0;
+				color: rgb(var(--gray-dark));
+				text-decoration: none;
+			}
+			.toc a:hover {
+				color: #000;
+				text-decoration: underline;
+			}
+			.toc-depth-3 {
+				padding-left: 0.75em;
+			}
+			.toc-depth-4 {
+				padding-left: 1.5em;
+			}
+			.toc-depth-5 {
+				padding-left: 2.25em;
+			}
+			.toc-depth-6 {
+				padding-left: 3em;
+			}
+			@media (min-width: 1101px) {
+				.toc summary {
+					list-style: none;
+					pointer-events: none;
+				}
+				.toc summary::-webkit-details-marker {
+					display: none;
+				}
+			}
+			@media (max-width: 1100px) {
+				.article-layout {
+					grid-template-columns: minmax(0, 1200px);
+				}
+				.prose {
+					grid-column: 1;
+					grid-row: auto;
+				}
+				.toc-column {
+					grid-column: 1;
+					grid-row: auto;
+					position: static;
+					width: 1200px;
+					max-width: 100%;
+					margin: 0 auto;
+					padding: 1em 1em 0;
+				}
 			}
 			.title {
 				margin-bottom: 1em;
@@ -64,25 +174,57 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				<div class="hero-image">
 					{heroImage && <img width={1020} height={510} src={heroImage} alt={title} />}
 				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
+				<div class="article-layout">
+					{
+						toc.length >= 3 && (
+							<aside class="toc-column">
+								<details class="toc" open>
+									<summary>Au sommaire</summary>
+									<nav aria-label="Sommaire de l'article">
+										<ol>
+											{toc.map((heading) => (
+												<li class={`toc-depth-${heading.depth}`}>
+													<a href={`#${heading.slug}`}>{heading.text}</a>
+												</li>
+											))}
+										</ol>
+									</nav>
+								</details>
+							</aside>
+						)
+					}
+					<div class="prose">
+						<div class="title">
+							<div class="date">
+								<FormattedDate date={pubDate} />
+								{
+									updatedDate && (
+										<div class="last-updated-on">
+											Last updated on <FormattedDate date={updatedDate} />
+										</div>
+									)
+								}
+							</div>
+							<h1>{title}</h1>
+							<hr />
 						</div>
-						<h1>{title}</h1>
-						<hr />
-                    </div>
-					<slot />
+						<slot />
+					</div>
 				</div>
 			</article>
 		</main>
 		<Footer />
+		<script is:inline>
+			(() => {
+				const toc = document.querySelector('details.toc');
+				if (!toc) return;
+				const mq = window.matchMedia('(max-width: 1100px)');
+				const sync = () => {
+					toc.open = !mq.matches;
+				};
+				sync();
+				mq.addEventListener('change', sync);
+			})();
+		</script>
 	</body>
 </html>
