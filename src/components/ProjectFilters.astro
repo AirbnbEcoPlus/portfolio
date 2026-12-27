@@ -1,0 +1,106 @@
+---
+import { CATEGORIES, CATEGORY_LABELS, type Category, type Technology } from '../utils/projects';
+
+interface Props {
+	technologies: Technology[];
+	activeCategory?: Category;
+	activeTechnology?: string;
+}
+
+const { technologies, activeCategory, activeTechnology } = Astro.props;
+const allActive = !activeCategory && !activeTechnology;
+---
+
+<nav class="filters" aria-label="Filtrer les projets">
+	<div class="filter-group">
+		<span class="filter-label" id="filter-category-label">Catégorie</span>
+		<ul class="filter-list" aria-labelledby="filter-category-label">
+			<li>
+				<a href="/projects/" aria-current={allActive ? 'page' : undefined}>Tous</a>
+			</li>
+			{
+				CATEGORIES.map((category) => (
+					<li>
+						<a
+							href={`/projects/category/${category}/`}
+							aria-current={activeCategory === category ? 'page' : undefined}
+						>
+							{CATEGORY_LABELS[category]}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+	{
+		technologies.length > 0 && (
+			<div class="filter-group">
+				<span class="filter-label" id="filter-technology-label">
+					Technologie
+				</span>
+				<ul class="filter-list" aria-labelledby="filter-technology-label">
+					{technologies.map((technology) => (
+						<li>
+							<a
+								href={`/projects/technology/${technology.slug}/`}
+								aria-current={activeTechnology === technology.slug ? 'page' : undefined}
+							>
+								{technology.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		)
+	}
+</nav>
+
+<style>
+	.filters {
+		margin-bottom: 2rem;
+	}
+	.filter-group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5em;
+		margin-bottom: 0.75em;
+	}
+	.filter-label {
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: rgb(var(--gray-dark));
+	}
+	.filter-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4em;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.filter-list a {
+		display: inline-block;
+		padding: 0.1em 0.65em;
+		border: 1px solid #000;
+		border-radius: 999px;
+		color: #000;
+		font-size: 0.75rem;
+		line-height: 1.6;
+		text-decoration: none;
+		transition: 0.2s ease;
+	}
+	.filter-list a:hover {
+		background: #000;
+		color: #fff;
+	}
+	.filter-list a[aria-current='page'] {
+		background: #000;
+		color: #fff;
+	}
+	@media (max-width: 720px) {
+		.filter-group {
+			justify-content: center;
+		}
+	}
+</style>

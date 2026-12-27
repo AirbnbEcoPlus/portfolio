@@ -15,6 +15,14 @@ const project = Astro.props;
 const { Content } = await project.render();
 ---
 
-<ProjectPost {...project.data}>
+<ProjectPost
+	title={project.data.title}
+	description={project.data.description}
+	heroImage={project.data.heroImage}
+	link={project.data.link}
+	period={project.data.period}
+	stack={project.data.stack}
+	category={project.data.category}
+>
 	<Content />
 </ProjectPost>

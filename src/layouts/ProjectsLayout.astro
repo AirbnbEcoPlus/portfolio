@@ -1,0 +1,72 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectFilters from '../components/ProjectFilters.astro';
+import type { Category, Project, Technology } from '../utils/projects';
+import { SITE_DESCRIPTION } from '../consts';
+
+interface Props {
+	title: string;
+	projects: Project[];
+	technologies: Technology[];
+	activeCategory?: Category;
+	activeTechnology?: string;
+}
+
+const { title, projects, technologies, activeCategory, activeTechnology } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead title={title} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				width: 1300px;
+			}
+			.project-grid {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 2rem;
+				list-style-type: none;
+				margin: 0;
+				padding: 0;
+			}
+			.empty {
+				text-align: center;
+				color: rgb(var(--gray-dark));
+			}
+			@media (max-width: 720px) {
+				.project-grid {
+					gap: 0.5em;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<ProjectFilters
+				technologies={technologies}
+				activeCategory={activeCategory}
+				activeTechnology={activeTechnology}
+			/>
+			{
+				projects.length > 0 ? (
+					<section>
+						<ul class="project-grid">
+							{projects.map((project) => (
+								<ProjectCard project={project} />
+							))}
+						</ul>
+					</section>
+				) : (
+					<p class="empty">Aucun projet ne correspond à ce filtre.</p>
+				)
+			}
+		</main>
+		<Footer />
+	</body>
+</html>

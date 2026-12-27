@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectsLayout from '../../../layouts/ProjectsLayout.astro';
+import {
+	getTechnologies,
+	slugifyTechnology,
+	sortProjects,
+	type Technology,
+} from '../../../utils/projects';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('project');
+	const technologies = getTechnologies(projects);
+	return technologies.map((technology) => ({
+		params: { technology: technology.slug },
+	}));
+}
+
+const allProjects = sortProjects(await getCollection('project'));
+const technologies = getTechnologies(allProjects);
+const slug = Astro.params.technology as string;
+const technology = technologies.find((item) => item.slug === slug) as Technology;
+const projects = allProjects.filter((project) =>
+	project.data.stack.some((tech) => slugifyTechnology(tech) === slug)
+);
+---
+
+<ProjectsLayout
+	title={`Projets — ${technology.label} | Adrien FAURÉ`}
+	projects={projects}
+	technologies={technologies}
+	activeTechnology={slug}
+/>
