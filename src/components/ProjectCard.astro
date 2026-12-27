@@ -1,0 +1,147 @@
+---
+import { CATEGORY_LABELS, type Project } from '../utils/projects';
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props;
+const { title, heroImage, stack, period, category } = project.data;
+
+function hash(value: string) {
+	let result = 0;
+	for (let index = 0; index < value.length; index++) {
+		result = (result * 31 + value.charCodeAt(index)) >>> 0;
+	}
+	return result;
+}
+
+function initials(title: string) {
+	const words = title.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
+	return words
+		.slice(0, 2)
+		.map((word) => word[0].toUpperCase())
+		.join('');
+}
+
+function fallbackStyle(slug: string) {
+	const shade = 16 + (hash(slug) % 10);
+	return `background: linear-gradient(135deg, hsl(0 0% ${shade + 10}%), hsl(0 0% ${shade}%));`;
+}
+---
+
+<li class="project-card">
+	<a href={`/projects/${project.slug}/`}>
+		{
+			heroImage ? (
+				<img width={720} height={360} src={heroImage} alt={title} loading="lazy" />
+			) : (
+				<div class="fallback" style={fallbackStyle(project.slug)} aria-hidden="true">
+					{initials(title)}
+				</div>
+			)
+		}
+		<h4 class="title">{title}</h4>
+		<p class="meta">
+			<span class="category">{CATEGORY_LABELS[category]}</span>
+			{period && <span class="period">{period}</span>}
+		</p>
+		{
+			stack.length > 0 && (
+				<ul class="stack">
+					{stack.map((tech) => (
+						<li>{tech}</li>
+					))}
+				</ul>
+			)
+		}
+	</a>
+</li>
+
+<style>
+	.project-card {
+		width: calc(32% - 1rem);
+	}
+	a {
+		display: block;
+		color: black;
+		text-decoration: none;
+	}
+	a * {
+		text-decoration: none;
+		transition: 0.2s ease;
+	}
+	img,
+	.fallback {
+		display: block;
+		width: 100%;
+		aspect-ratio: 2 / 1;
+		object-fit: cover;
+		margin-bottom: 0.5rem;
+		border-radius: 12px;
+	}
+	.fallback {
+		display: grid;
+		place-items: center;
+		color: #fff;
+		font-size: 2.25rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+	}
+	.title {
+		text-align: center;
+		color: black;
+		line-height: 1.2;
+	}
+	a:hover h4 {
+		color: black;
+	}
+	a:hover img,
+	a:hover .fallback {
+		box-shadow: var(--box-shadow);
+	}
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 0.5em;
+		margin: 0.4em 0 0.5em;
+		line-height: 1.4;
+	}
+	.category {
+		padding: 0.1em 0.65em;
+		border: 1px solid #000;
+		border-radius: 999px;
+		font-size: 0.75rem;
+		line-height: 1.6;
+		color: #000;
+	}
+	.period {
+		font-size: 0.8rem;
+		color: rgb(var(--gray));
+	}
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.35em;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.stack li {
+		padding: 0.1em 0.6em;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 999px;
+		font-size: 0.7rem;
+		line-height: 1.6;
+		color: rgb(var(--gray-dark));
+	}
+	@media (max-width: 720px) {
+		.project-card {
+			width: 100%;
+			text-align: center;
+		}
+	}
+</style>

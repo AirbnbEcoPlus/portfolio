@@ -2,15 +2,27 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { CATEGORY_LABELS, type Category } from '../utils/projects';
 
 interface Props {
 	title: string;
 	description: string;
 	heroImage?: string;
 	link?: string;
+	period?: string;
+	stack?: string[];
+	category?: Category;
 }
 
-const { title, description, heroImage, link } = Astro.props;
+const {
+	title,
+	description,
+	heroImage,
+	link,
+	period,
+	stack = [],
+	category,
+} = Astro.props;
 ---
 
 <html lang="fr">
@@ -46,6 +58,41 @@ const { title, description, heroImage, link } = Astro.props;
 			.title h1 {
 				margin: 0 0 0.5em 0;
 			}
+			.project-meta {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				align-items: center;
+				gap: 0.5em;
+				margin: 0 0 0.6em;
+				font-size: 0.85rem;
+			}
+			.category {
+				padding: 0.1em 0.65em;
+				border: 1px solid #000;
+				border-radius: 999px;
+				line-height: 1.6;
+			}
+			.period {
+				color: rgb(var(--gray-dark));
+			}
+			.stack {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.4em;
+				list-style: none;
+				margin: 0 0 1em;
+				padding: 0;
+			}
+			.stack li {
+				padding: 0.1em 0.65em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 999px;
+				font-size: 0.8rem;
+				line-height: 1.6;
+				color: rgb(var(--gray-dark));
+			}
 			.last-updated-on {
 				font-style: italic;
 			}
@@ -63,6 +110,23 @@ const { title, description, heroImage, link } = Astro.props;
 					<div class="title">
 						<div class="date"></div>
 						<h1>{title}</h1>
+						{
+							(category || period || stack.length > 0) && (
+								<div class="project-meta">
+									{category && <span class="category">{CATEGORY_LABELS[category]}</span>}
+									{period && <span class="period">{period}</span>}
+								</div>
+							)
+						}
+						{
+							stack.length > 0 && (
+								<ul class="stack">
+									{stack.map((tech) => (
+										<li>{tech}</li>
+									))}
+								</ul>
+							)
+						}
 						<hr />
 					</div>
 					<slot />

@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectsLayout from '../../../layouts/ProjectsLayout.astro';
+import {
+	CATEGORIES,
+	CATEGORY_LABELS,
+	getTechnologies,
+	sortProjects,
+	type Category,
+} from '../../../utils/projects';
+
+export async function getStaticPaths() {
+	return CATEGORIES.map((category) => ({
+		params: { category },
+	}));
+}
+
+const allProjects = sortProjects(await getCollection('project'));
+const technologies = getTechnologies(allProjects);
+const category = Astro.params.category as Category;
+const label = CATEGORY_LABELS[category];
+const projects = allProjects.filter((project) => project.data.category === category);
+---
+
+<ProjectsLayout
+	title={`Projets — ${label} | Adrien FAURÉ`}
+	projects={projects}
+	technologies={technologies}
+	activeCategory={category}
+/>
