@@ -1,0 +1,296 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_DESCRIPTION } from '../consts';
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead title="Recherche | Adrien FAURÉ" description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				width: 900px;
+			}
+			.search-form {
+				margin: 1em 0 1.5em;
+			}
+			.search-form label {
+				display: block;
+				margin-bottom: 0.4em;
+				font-weight: 700;
+			}
+			.search-form input {
+				width: 100%;
+				box-sizing: border-box;
+				padding: 0.55em 0.85em;
+				border: 1px solid #000;
+				border-radius: 999px;
+				background: #fff;
+				color: #000;
+				font: inherit;
+			}
+			.search-form input:focus-visible {
+				outline: 2px solid #000;
+				outline-offset: 2px;
+			}
+			.status {
+				color: rgb(var(--gray-dark));
+				font-size: 0.9rem;
+				min-height: 1.5em;
+				margin-bottom: 1em;
+			}
+			.result-group + .result-group {
+				margin-top: 2em;
+			}
+			.result-group h2 {
+				margin-bottom: 0.75em;
+				padding-bottom: 0.25em;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				font-size: 1.5rem;
+			}
+			.result-list {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			.result-list li + li {
+				margin-top: 1.25em;
+			}
+			.result-link {
+				display: block;
+				color: #000;
+				text-decoration: none;
+			}
+			.result-link:hover .result-title {
+				text-decoration: underline;
+			}
+			.result-title {
+				margin: 0 0 0.2em;
+				font-size: 1.2rem;
+				line-height: 1.3;
+			}
+			.result-description {
+				margin: 0 0 0.35em;
+				font-size: 0.9rem;
+				line-height: 1.5;
+				color: rgb(var(--gray-dark));
+			}
+			.result-meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.3em 0.6em;
+				margin: 0;
+				font-size: 0.75rem;
+				color: rgb(var(--gray));
+			}
+			.result-meta .tag {
+				padding: 0.1em 0.6em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 999px;
+				line-height: 1.6;
+			}
+			.empty {
+				margin: 1.5em 0;
+				color: rgb(var(--gray-dark));
+			}
+			[hidden] {
+				display: none !important;
+			}
+			@media (max-width: 720px) {
+				main {
+					padding: 1.5em 1em;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Recherche</h1>
+			<form class="search-form" role="search">
+				<label for="search-input">Rechercher sur le site</label>
+				<input
+					id="search-input"
+					name="q"
+					type="search"
+					placeholder="Article, projet, technologie…"
+					autocomplete="off"
+				/>
+			</form>
+			<p class="status" id="search-status" role="status" aria-live="polite"></p>
+
+			<section class="result-group" id="articles-group" hidden>
+				<h2>Articles</h2>
+				<ul class="result-list" id="articles-results"></ul>
+			</section>
+
+			<section class="result-group" id="projects-group" hidden>
+				<h2>Projets</h2>
+				<ul class="result-list" id="projects-results"></ul>
+			</section>
+
+			<p class="empty" id="search-empty" hidden>Aucun résultat.</p>
+		</main>
+		<Footer />
+		<script is:inline>
+			(() => {
+				const input = document.getElementById('search-input');
+				const status = document.getElementById('search-status');
+				const empty = document.getElementById('search-empty');
+				const articlesGroup = document.getElementById('articles-group');
+				const projectsGroup = document.getElementById('projects-group');
+				const articlesList = document.getElementById('articles-results');
+				const projectsList = document.getElementById('projects-results');
+
+				if (!input || !status || !empty || !articlesGroup || !projectsGroup || !articlesList || !projectsList) {
+					return;
+				}
+
+				const categoryLabels = {
+					personnel: 'Personnel',
+					universitaire: 'Universitaire',
+					professionnel: 'Professionnel',
+				};
+
+				const normalize = (value) =>
+					value
+						.normalize('NFD')
+						.replace(/[\u0300-\u036f]/g, '')
+						.toLowerCase();
+
+				const formatDate = (date) => {
+					if (!date) return '';
+					const parsed = new Date(date);
+					if (Number.isNaN(parsed.valueOf())) return '';
+					return parsed.toLocaleDateString('fr-FR', {
+						day: 'numeric',
+						month: 'long',
+						year: 'numeric',
+					});
+				};
+
+				const createEntry = ({ url, title, description, meta }) => {
+					const li = document.createElement('li');
+					const link = document.createElement('a');
+					link.className = 'result-link';
+					link.href = url;
+
+					const heading = document.createElement('h3');
+					heading.className = 'result-title';
+					heading.textContent = title;
+					link.appendChild(heading);
+
+					if (description) {
+						const desc = document.createElement('p');
+						desc.className = 'result-description';
+						desc.textContent = description;
+						link.appendChild(desc);
+					}
+
+					if (meta.length > 0) {
+						const metaEl = document.createElement('p');
+						metaEl.className = 'result-meta';
+						for (const item of meta) {
+							const span = document.createElement('span');
+							if (item.tag) span.className = 'tag';
+							span.textContent = item.text;
+							metaEl.appendChild(span);
+						}
+						link.appendChild(metaEl);
+					}
+
+					li.appendChild(link);
+					return li;
+				};
+
+				let articles = [];
+				let projects = [];
+
+				const render = () => {
+					const query = normalize(input.value).trim();
+					const terms = query.split(/\s+/).filter(Boolean);
+
+					const matches = (haystack) => {
+						if (terms.length === 0) return true;
+						const normalized = normalize(haystack);
+						return terms.every((term) => normalized.includes(term));
+					};
+
+					const filteredArticles = articles.filter((article) =>
+						matches(
+							[article.title, article.description, article.excerpt].filter(Boolean).join(' ')
+						)
+					);
+					const filteredProjects = projects.filter((project) =>
+						matches(
+							[
+								project.title,
+								project.description,
+								project.category,
+								categoryLabels[project.category] ?? '',
+								...(project.stack ?? []),
+							]
+								.filter(Boolean)
+								.join(' ')
+						)
+					);
+
+					articlesList.replaceChildren(
+						...filteredArticles.map((article) =>
+							createEntry({
+								url: article.url,
+								title: article.title,
+								description: article.description,
+								meta: [formatDate(article.date)].filter(Boolean).map((text) => ({ text })),
+							})
+						)
+					);
+					projectsList.replaceChildren(
+						...filteredProjects.map((project) =>
+							createEntry({
+								url: project.url,
+								title: project.title,
+								description: project.description,
+								meta: [
+									{ text: categoryLabels[project.category] ?? project.category },
+									{ text: formatDate(project.date) },
+									...(project.stack ?? []).map((tech) => ({ text: tech, tag: true })),
+								]
+									.filter((item) => item.text)
+							})
+						)
+					);
+
+					articlesGroup.hidden = filteredArticles.length === 0;
+					projectsGroup.hidden = filteredProjects.length === 0;
+
+					const total = filteredArticles.length + filteredProjects.length;
+					empty.hidden = total > 0;
+					if (terms.length === 0) {
+						status.textContent = total > 0 ? `${total} élément(s) indexé(s).` : '';
+					} else {
+						status.textContent = `${total} résultat(s) pour « ${input.value.trim()} ».`;
+					}
+				};
+
+				input.addEventListener('input', render);
+
+				fetch('/search-index.json')
+					.then((response) => {
+						if (!response.ok) throw new Error('Index indisponible');
+						return response.json();
+					})
+					.then((index) => {
+						articles = index.articles ?? [];
+						projects = index.projects ?? [];
+						render();
+					})
+					.catch(() => {
+						status.textContent = "Impossible de charger l'index de recherche.";
+					});
+			})();
+		</script>
+	</body>
+</html>
