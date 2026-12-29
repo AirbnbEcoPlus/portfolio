@@ -1,0 +1,147 @@
+---
+import FormattedDate from './FormattedDate.astro';
+import { slugify } from '../utils/slug';
+import type { BlogPost } from '../utils/tags';
+
+interface Props {
+	posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="post-list">
+	{
+		posts.map((post, index) => (
+			<li class:list={['post-card', { featured: index === 0 }]}>
+				<a class="post-link" href={`/blog/${post.slug}/`}>
+					<img width={720} height={360} src={post.data.heroImage} alt={post.data.title} />
+					<h4 class="title">{post.data.title}</h4>
+					<p class="date">
+						<FormattedDate date={post.data.pubDate} />
+					</p>
+				</a>
+				{post.data.tags.length > 0 && (
+					<ul class="post-tags" aria-label={`Étiquettes de l'article « ${post.data.title} »`}>
+						{post.data.tags.map((tag) => (
+							<li>
+								<a
+									class="tag"
+									href={`/blog/tag/${slugify(tag)}/`}
+									aria-label={`Voir les articles étiquetés ${tag}`}
+								>
+									{tag}
+								</a>
+							</li>
+						))}
+					</ul>
+				)}
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.post-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2rem;
+		list-style-type: none;
+		margin: 0;
+		padding: 0;
+	}
+	.post-card {
+		width: calc(50% - 1rem);
+	}
+	.post-card.featured {
+		width: 100%;
+		margin-bottom: 1rem;
+		text-align: center;
+	}
+	.post-card.featured img {
+		width: 100%;
+	}
+	.post-card.featured .title {
+		font-size: 2.369rem;
+	}
+	.post-card img {
+		display: block;
+		width: 100%;
+		margin-bottom: 0.5rem;
+		border-radius: 12px;
+		transition: 0.2s ease;
+	}
+	.post-link {
+		display: block;
+		color: black;
+		text-decoration: none;
+	}
+	.post-link * {
+		text-decoration: none;
+		transition: 0.2s ease;
+	}
+	.title {
+		margin: 0;
+		color: black;
+		line-height: 1;
+	}
+	.date {
+		margin: 0;
+		color: black;
+	}
+	.post-link:hover h4,
+	.post-link:hover .date {
+		color: black;
+	}
+	.post-link:hover img {
+		box-shadow: var(--box-shadow);
+	}
+	.post-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4em;
+		list-style: none;
+		margin: 0.5em 0 0;
+		padding: 0;
+	}
+	.featured .post-tags {
+		justify-content: center;
+	}
+	.tag {
+		display: inline-block;
+		padding: 0.1em 0.65em;
+		border: 1px solid #000;
+		border-radius: 999px;
+		color: #000;
+		font-size: 0.75rem;
+		line-height: 1.6;
+		text-decoration: none;
+		transition: 0.2s ease;
+	}
+	.tag:hover {
+		background: #000;
+		color: #fff;
+	}
+	.tag:focus-visible {
+		outline: 2px solid #000;
+		outline-offset: 2px;
+	}
+	@media (max-width: 720px) {
+		.post-list {
+			gap: 0.5em;
+		}
+		.post-card {
+			width: 100%;
+			text-align: center;
+		}
+		.post-card.featured {
+			margin-bottom: 0;
+		}
+		.post-card.featured .title {
+			font-size: 1.563em;
+		}
+		.post-tags {
+			justify-content: center;
+		}
+	}
+</style>

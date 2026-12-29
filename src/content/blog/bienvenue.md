@@ -3,6 +3,7 @@ title: "Bienvenue sur mon Blog"
 description: "Introduction a mon blog"
 pubDate: 04/02/2024
 heroImage: "/blog/bienvenue/cover.png"
+tags: ["Blog"]
 ---
 #### Presentation
 Salut, Bienvenue sur mon blog !
