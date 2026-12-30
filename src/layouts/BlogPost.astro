@@ -4,6 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import { slugify } from '../utils/slug';
 
 interface Props {
 	title: string;
@@ -12,9 +13,18 @@ interface Props {
 	updatedDate?: Date;
 	heroImage?: string;
 	headings?: MarkdownHeading[];
+	tags?: string[];
 }
 
-const { title, description, pubDate, updatedDate, heroImage, headings = [] } = Astro.props;
+const {
+	title,
+	description,
+	pubDate,
+	updatedDate,
+	heroImage,
+	headings = [],
+	tags = [],
+} = Astro.props;
 
 function selectTocHeadings(all: MarkdownHeading[]) {
 	// Priorité aux titres h2 à h4 ; si l'article n'a pas assez de titres à ce niveau,
@@ -158,6 +168,34 @@ const toc = selectTocHeadings(headings);
 			.title h1 {
 				margin: 0 0 0.5em 0;
 			}
+			.post-tags {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.4em;
+				list-style: none;
+				margin: 0 0 1em;
+				padding: 0;
+			}
+			.tag {
+				display: inline-block;
+				padding: 0.1em 0.65em;
+				border: 1px solid #000;
+				border-radius: 999px;
+				color: #000;
+				font-size: 0.75rem;
+				line-height: 1.6;
+				text-decoration: none;
+				transition: 0.2s ease;
+			}
+			.tag:hover {
+				background: #000;
+				color: #fff;
+			}
+			.tag:focus-visible {
+				outline: 2px solid #000;
+				outline-offset: 2px;
+			}
 			.date {
 				margin-bottom: 0.5em;
 			}
@@ -206,6 +244,23 @@ const toc = selectTocHeadings(headings);
 								}
 							</div>
 							<h1>{title}</h1>
+							{
+								tags.length > 0 && (
+									<ul class="post-tags" aria-label="Étiquettes de l'article">
+										{tags.map((tag) => (
+											<li>
+												<a
+													class="tag"
+													href={`/blog/tag/${slugify(tag)}/`}
+													aria-label={`Voir les articles étiquetés ${tag}`}
+												>
+													{tag}
+												</a>
+											</li>
+										))}
+									</ul>
+								)
+							}
 							<hr />
 						</div>
 						<slot />

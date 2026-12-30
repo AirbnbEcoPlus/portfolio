@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { slugify } from './slug';
 
 export type Project = CollectionEntry<'project'>;
 
@@ -17,14 +18,7 @@ export function sortProjects(projects: Project[]) {
 	);
 }
 
-export function slugifyTechnology(name: string) {
-	return name
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, '-')
-		.replace(/^-+|-+$/g, '');
-}
+export const slugifyTechnology = slugify;
 
 export interface Technology {
 	slug: string;

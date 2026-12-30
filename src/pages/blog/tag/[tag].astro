@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../../components/BaseHead.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import BlogPostList from '../../../components/BlogPostList.astro';
+import { SITE_DESCRIPTION } from '../../../consts';
+import { getTags, postHasTag, sortPosts } from '../../../utils/tags';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	const tags = getTags(posts);
+	return tags.map((tag) => ({
+		params: { tag: tag.slug },
+	}));
+}
+
+const allPosts = await getCollection('blog');
+const tags = getTags(allPosts);
+const slug = Astro.params.tag as string;
+const label = tags.find((tag) => tag.slug === slug)?.label ?? slug;
+const posts = sortPosts(allPosts.filter((post) => postHasTag(post, slug)));
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead
+			title={`Articles étiquetés ${label} | Blog | Adrien FAURÉ`}
+			description={SITE_DESCRIPTION}
+		/>
+		<style>
+			main {
+				width: 960px;
+			}
+			.tag-header {
+				margin-bottom: 2rem;
+				text-align: center;
+			}
+			.tag-header h1 {
+				margin-bottom: 0.5em;
+			}
+			.back-link {
+				color: black;
+			}
+			.back-link:focus-visible {
+				outline: 2px solid #000;
+				outline-offset: 2px;
+			}
+			.empty {
+				margin: 1.5em 0;
+				text-align: center;
+				color: rgb(var(--gray-dark));
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<header class="tag-header">
+				<h1>Articles étiquetés « {label} »</h1>
+				<p><a class="back-link" href="/blog/">← Retour au blog</a></p>
+			</header>
+			{
+				posts.length > 0 ? (
+					<section>
+						<BlogPostList posts={posts} />
+					</section>
+				) : (
+					<p class="empty">Aucun article pour cette étiquette.</p>
+				)
+			}
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -3,6 +3,7 @@ title: "Proxmox Backup Server : la solution complète pour gérer vos sauvegarde
 description: "Un article sur mon aventure avec proxmox"
 pubDate: 10/21/2025
 heroImage: "/blog/pbs/cover.png"
+tags: ["Proxmox", "Sauvegarde", "Infra"]
 ---
 
 Alors, aujourd’hui, on parle de backup. Ouais, ce truc qui fait briller les yeux des sys-admin, tech leads et DSI… et qui donne des sueurs froides à tout le monde quand ça plante. Bref, le sujet qui peut transformer une journée tranquille en apocalypse de disques durs.
