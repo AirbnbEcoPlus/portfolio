@@ -1,0 +1,275 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'CV | Adrien FAURÉ';
+const description =
+	"CV d'Adrien FAURÉ, étudiant en M1 Architecte Logiciel à La Rochelle Université : formation, expérience professionnelle et compétences.";
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+			main {
+				width: 900px;
+			}
+			.cv-header {
+				text-align: center;
+				margin-bottom: 2.5em;
+			}
+			.cv-header h1 {
+				margin-bottom: 0.25em;
+			}
+			.cv-subtitle {
+				margin: 0 0 0.75em;
+				color: rgb(var(--gray-dark));
+			}
+			.cv-availability {
+				margin: 0 0 1.25em;
+				font-size: 0.9rem;
+				color: rgb(var(--gray-dark));
+			}
+			.download {
+				display: inline-block;
+				padding: 0.5em 1.25em;
+				border: 1px solid #000;
+				border-radius: 999px;
+				background: #000;
+				color: #fff;
+				font-weight: 700;
+				text-decoration: none;
+				transition: 0.2s ease;
+			}
+			.download:hover {
+				background: #fff;
+				color: #000;
+			}
+			.download:focus-visible {
+				outline: 2px solid #000;
+				outline-offset: 3px;
+			}
+			.contact-list {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.4em 1.25em;
+				list-style: none;
+				margin: 1.5em 0 0;
+				padding: 0;
+				font-size: 0.9rem;
+			}
+			.contact-list li {
+				margin: 0;
+			}
+			.contact-list a {
+				color: #000;
+			}
+			.cv-section {
+				margin-top: 2.25em;
+			}
+			.cv-section > h2 {
+				margin-bottom: 0.75em;
+				padding-bottom: 0.25em;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				font-size: 1.75rem;
+			}
+			.cv-summary p {
+				margin: 0 0 1em;
+			}
+			.entries {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			.entries > li + li {
+				margin-top: 1.25em;
+			}
+			.entry-head {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				gap: 0.2em 1em;
+				align-items: baseline;
+			}
+			.entry-title {
+				margin: 0;
+				font-size: 1.15rem;
+				font-weight: 700;
+			}
+			.entry-period {
+				color: rgb(var(--gray));
+				font-size: 0.85rem;
+				white-space: nowrap;
+			}
+			.entry-org {
+				margin: 0.15em 0 0.35em;
+				color: rgb(var(--gray-dark));
+			}
+			.entry-details {
+				margin: 0.35em 0 0;
+				padding-left: 1.25em;
+			}
+			.entry-details li {
+				margin-bottom: 0.25em;
+			}
+			.entry-stack {
+				margin: 0.4em 0 0;
+				font-size: 0.85rem;
+				color: rgb(var(--gray));
+			}
+			.skills {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			.skills li {
+				margin-bottom: 0.75em;
+			}
+			.skills strong {
+				display: block;
+			}
+			.back-link {
+				margin-top: 2.5em;
+				text-align: center;
+			}
+			.email {
+				overflow-wrap: anywhere;
+			}
+			@media (max-width: 720px) {
+				.cv-section > h2 {
+					font-size: 1.4rem;
+				}
+				.entry-period {
+					white-space: normal;
+				}
+				.download {
+					width: 100%;
+					box-sizing: border-box;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="cv-header">
+				<h1>Adrien FAURÉ</h1>
+				<p class="cv-subtitle">
+					Étudiant en M1 Architecte Logiciel — La Rochelle Université
+				</p>
+				<p class="cv-availability">Stage de 8 semaines : du 12 avril au 4 juin 2027</p>
+				<a class="download" href="/CV_FAURE_Adrien.pdf" download rel="noopener">
+					Télécharger le CV (PDF)
+				</a>
+				<ul class="contact-list">
+					<li>
+						<a class="email" href="mailto:pro.adrienfaure@outlook.com">
+							pro.adrienfaure@outlook.com
+						</a>
+					</li>
+					<li><a href="tel:0652619069">06 52 61 90 69</a></li>
+					<li>Mobilité : Toulouse – Albi</li>
+					<li>
+						<a href="https://adrienfaure.endide.com">adrienfaure.endide.com</a>
+					</li>
+					<li>
+						<a href="https://github.com/AirbnbEcoPlus">GitHub</a>
+					</li>
+					<li>
+						<a
+							href="https://www.linkedin.com/in/adrien-faur%C3%A9-8b7411233/"
+						>
+							LinkedIn
+						</a>
+					</li>
+				</ul>
+			</section>
+
+			<section class="cv-section cv-summary">
+				<h2>Résumé</h2>
+				<p>
+					Étudiant en <strong>M1 Architecte Logiciel</strong> à La Rochelle Université, avec un
+					intérêt particulier pour le développement backend : gestion et optimisation des bases de
+					données, conception d'architectures robustes et résolution de problèmes complexes.
+				</p>
+				<p>
+					Développeur en alternance chez <strong>Salamandre, solutions logicielles</strong> à
+					Toulouse de septembre 2024 à septembre 2026.
+				</p>
+			</section>
+
+			<section class="cv-section">
+				<h2>Expérience professionnelle</h2>
+				<ul class="entries">
+					<li>
+						<div class="entry-head">
+							<h3 class="entry-title">Développeur en alternance</h3>
+							<span class="entry-period">sept. 2024 – sept. 2026</span>
+						</div>
+						<p class="entry-org">Salamandre, solutions logicielles — Toulouse — sur site</p>
+						<ul class="entry-details">
+							<li>Migration de l'outil de reporting ReportMaker vers FastReport/Delphi.</li>
+							<li>
+								Données Firebird via DataSnap ; module autonome de génération d'états, côté
+								client et serveur.
+							</li>
+						</ul>
+						<p class="entry-stack">Delphi · FastReport · Firebird · DataSnap · SQL</p>
+					</li>
+				</ul>
+			</section>
+
+			<section class="cv-section">
+				<h2>Formation</h2>
+				<ul class="entries">
+					<li>
+						<div class="entry-head">
+							<h3 class="entry-title">Master Architecte Logiciel</h3>
+							<span class="entry-period">2026 – 2028</span>
+						</div>
+						<p class="entry-org">La Rochelle Université</p>
+					</li>
+					<li>
+						<div class="entry-head">
+							<h3 class="entry-title">BUT Informatique</h3>
+							<span class="entry-period">2023 – 2026</span>
+						</div>
+						<p class="entry-org">IUT de Blagnac</p>
+					</li>
+				</ul>
+			</section>
+
+			<section class="cv-section">
+				<h2>Compétences</h2>
+				<ul class="skills">
+					<li>
+						<strong>Développement</strong>
+						Java 21, Spring Boot 3.4, Spring Security, JPA, API REST, Python, FastAPI, React,
+						Tailwind, Flutter, Astro, TypeScript, Tauri v2, Rust, Hugo, Delphi.
+					</li>
+					<li>
+						<strong>Bases de données</strong>
+						PostgreSQL/PostGIS, InfluxDB, Redis, Firebird, SQL.
+					</li>
+					<li>
+						<strong>Infrastructure &amp; DevOps</strong>
+						Docker, Kubernetes, Rook-Ceph, Proxmox, OPNsense, Jenkins, GitHub Actions, Gradle,
+						Prometheus, Grafana, Linux.
+					</li>
+					<li>
+						<strong>Savoir-être</strong>
+						Autonomie, gestion de projet agile, rigueur qualité, curiosité technique, adaptabilité.
+					</li>
+				</ul>
+			</section>
+
+			<p class="back-link">
+				<a href="/projects/">Voir mes projets</a>
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
