@@ -9,9 +9,17 @@ interface Props {
 	title: string;
 	description: string;
 	image?: string;
+	feedHref?: string;
+	feedTitle?: string;
 }
 
-const { title, description, image = SITE_OG_IMAGE } = Astro.props;
+const {
+	title,
+	description,
+	image = SITE_OG_IMAGE,
+	feedHref = '/rss.xml',
+	feedTitle = 'Blog — Adrien FAURÉ',
+} = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site);
@@ -25,6 +33,11 @@ const imageURL = new URL(image, Astro.site);
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
+
+<!-- RSS autodiscovery -->
+{
+	feedHref && <link rel="alternate" type="application/rss+xml" title={feedTitle} href={feedHref} />
+}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
