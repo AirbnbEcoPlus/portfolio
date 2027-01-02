@@ -28,6 +28,8 @@ const posts = sortPosts(allPosts.filter((post) => postHasTag(post, slug)));
 		<BaseHead
 			title={`Articles étiquetés ${label} | Blog | Adrien FAURÉ`}
 			description={SITE_DESCRIPTION}
+			feedHref={`/blog/tag/${slug}/rss.xml`}
+			feedTitle={`Blog — ${label} — Adrien FAURÉ`}
 		/>
 		<style>
 			main {
@@ -40,10 +42,12 @@ const posts = sortPosts(allPosts.filter((post) => postHasTag(post, slug)));
 			.tag-header h1 {
 				margin-bottom: 0.5em;
 			}
-			.back-link {
+			.back-link,
+			.feed-link {
 				color: black;
 			}
-			.back-link:focus-visible {
+			.back-link:focus-visible,
+			.feed-link:focus-visible {
 				outline: 2px solid #000;
 				outline-offset: 2px;
 			}
@@ -59,7 +63,10 @@ const posts = sortPosts(allPosts.filter((post) => postHasTag(post, slug)));
 		<main>
 			<header class="tag-header">
 				<h1>Articles étiquetés « {label} »</h1>
-				<p><a class="back-link" href="/blog/">← Retour au blog</a></p>
+				<p>
+					<a class="back-link" href="/blog/">← Retour au blog</a>
+					· <a class="feed-link" href={`/blog/tag/${slug}/rss.xml`}>Flux RSS de l'étiquette</a>
+				</p>
 			</header>
 			{
 				posts.length > 0 ? (

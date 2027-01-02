@@ -18,11 +18,31 @@ const posts = sortPosts(await getCollection('blog'));
 			main {
 				width: 960px;
 			}
+			.feed-links {
+				margin: 0 0 1.5em;
+				text-align: right;
+				font-size: 0.9rem;
+			}
+			.feed-links a {
+				color: #000;
+			}
+			.feed-links a:focus-visible {
+				outline: 2px solid #000;
+				outline-offset: 2px;
+			}
+			@media (max-width: 720px) {
+				.feed-links {
+					text-align: center;
+				}
+			}
 		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
+			<p class="feed-links">
+				<a href="/rss.xml" aria-label="S'abonner au flux RSS du blog">RSS</a>
+			</p>
 			<section>
 				<BlogPostList posts={posts} />
 			</section>
